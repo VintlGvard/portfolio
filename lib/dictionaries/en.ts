@@ -11,7 +11,7 @@ export const en: Dictionary = {
   ],
   navAria: 'Main navigation',
   hero: {
-    name: 'Vitaly Smirnov | VintlGvard',
+    name: 'Vitaliy Smirnov | VintlGvard',
     i: 'I',
     build: 'build',
     words: ['PRODUCTS', 'ARCHITECTURE', 'PROTOTYPES', 'SOLUTIONS'],

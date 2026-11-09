@@ -27,11 +27,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vintlgvard.com'),
-  title: 'VintlGvard — Vitaly Smirnov, Full-Stack Developer',
+  title: 'VintlGvard — Vitaliy Smirnov, Full-Stack Developer',
   description:
-    'Portfolio of VintlGvard (Vitaly Smirnov) — Full-Stack developer. I design architecture and ship MVPs, prototypes and production solutions with Next.js, React, Node.js, Go, Python and a modern stack.',
+    'Portfolio of VintlGvard (Vitaliy Smirnov) — Full-Stack developer. I design architecture and ship MVPs, prototypes and production solutions with Next.js, React, Node.js, Go, Python and a modern stack.',
   openGraph: {
-    title: 'VintlGvard — Vitaly Smirnov, Full-Stack Developer',
+    title: 'VintlGvard — Vitaliy Smirnov, Full-Stack Developer',
     description:
       'Portfolio of VintlGvard — Full-Stack developer. MVPs, prototypes and production solutions with Next.js, React, Node.js, Go, Python.',
     url: 'https://vintlgvard.com',
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
-              name: 'Vitaly Smirnov',
+              name: 'Vitaliy Smirnov',
               alternateName: 'VintlGvard',
               url: 'https://vintlgvard.com',
               jobTitle: 'Full-Stack developer',
