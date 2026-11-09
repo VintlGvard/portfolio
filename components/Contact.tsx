@@ -132,11 +132,6 @@ export default function Contact() {
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-pink motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
-            <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
                 <span className="flex items-center gap-2">
@@ -188,11 +183,6 @@ export default function Contact() {
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-pink motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
-            <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
                 <span className="flex items-center gap-2">
@@ -244,11 +234,6 @@ export default function Contact() {
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-olive motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
-            <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/20 transition-colors group-hover:text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/20 transition-colors group-hover:text-accent-olive" aria-hidden="true">+</span>
-
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
                 <span className="flex items-center gap-2">
@@ -297,11 +282,6 @@ export default function Contact() {
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-olive motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
-            <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/20 transition-colors group-hover:text-accent-olive" aria-hidden="true">+</span>
-            <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/20 transition-colors group-hover:text-accent-olive" aria-hidden="true">+</span>
-
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
                 <span className="flex items-center gap-2">

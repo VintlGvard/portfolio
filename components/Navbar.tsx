@@ -57,11 +57,6 @@ export default function Navbar() {
         className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/10 bg-background p-1 transition-colors duration-200 hover:border-foreground/20 sm:gap-0 sm:p-1"
         style={{ borderRadius: '0' }}
       >
-        <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-        <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
-        <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/30" aria-hidden="true">+</span>
-        <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/30" aria-hidden="true">+</span>
-
         <div className="absolute inset-x-0 -top-[2px] h-[2px] bg-gradient-to-r from-transparent via-accent-pink/40 to-transparent" />
 
         {t.nav.map((item) => {
