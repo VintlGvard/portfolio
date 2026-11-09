@@ -136,114 +136,17 @@ body::before {
   color: var(--background);
 }
 
-/* Firefox scrollbar fallback */
-@supports (-moz-appearance: none) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-pink) var(--background);
-  }
+/* Hide scrollbar across engines while keeping scrolling */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Tactical Cypherpunk Scrollbar (WebKit / Chromium / Safari) */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background-color: var(--background);
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 23px,
-    color-mix(in oklab, var(--foreground) 10%, transparent) 23px,
-    color-mix(in oklab, var(--foreground) 10%, transparent) 24px
-  );
-  border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--paper-2);
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 3px,
-      var(--background) 3px,
-      var(--background) 5px
-    ),
-    linear-gradient(
-      180deg,
-      var(--accent-pink) 0%,
-      var(--accent-pink) 35%,
-      var(--accent-olive) 70%,
-      var(--accent-olive) 100%
-    );
-  border: 1px solid var(--accent-pink);
-  border-radius: 0;
-  box-shadow: inset 0 0 0 1px var(--background);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 3px,
-      var(--background) 3px,
-      var(--background) 5px
-    ),
-    linear-gradient(
-      180deg,
-      var(--accent-pink) 0%,
-      var(--accent-pink) 45%,
-      var(--accent-olive) 85%,
-      var(--accent-olive) 100%
-    );
-  border-color: var(--accent-pink);
-  box-shadow: inset 0 0 4px var(--accent-pink);
-}
-
-::-webkit-scrollbar-thumb:active {
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0px,
-      transparent 2px,
-      var(--background) 2px,
-      var(--background) 4px
-    ),
-    linear-gradient(
-      180deg,
-      var(--accent-pink) 0%,
-      var(--accent-olive) 100%
-    );
-  border-color: var(--accent-pink);
-  box-shadow: inset 0 0 6px var(--accent-pink);
-}
-
-::-webkit-scrollbar-button:single-button:vertical:decrement {
-  height: 14px;
-  background-color: var(--paper-2);
-  border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
-  border-bottom: 1px solid color-mix(in oklab, var(--accent-pink) 50%, transparent);
-  background-image: radial-gradient(circle, var(--accent-pink) 1.5px, transparent 2px);
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-::-webkit-scrollbar-button:single-button:vertical:increment {
-  height: 14px;
-  background-color: var(--paper-2);
-  border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
-  border-top: 1px solid color-mix(in oklab, var(--accent-olive) 50%, transparent);
-  background-image: radial-gradient(circle, var(--accent-olive) 1.5px, transparent 2px);
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-::-webkit-scrollbar-corner {
-  background: var(--background);
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @keyframes scan {
