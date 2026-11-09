@@ -39,13 +39,11 @@ export const metadata: Metadata = {
     locale: 'en_US',
     alternateLocale: ['ru_RU'],
     type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'VintlGvard — Full-Stack Developer',
     description: 'Portfolio of VintlGvard — MVPs, prototypes and production solutions.',
-    images: ['/opengraph-image'],
   },
   alternates: {
     canonical: '/',
@@ -60,9 +58,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth overflow-x-clip`}
     >
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased overflow-x-clip">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

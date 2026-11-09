@@ -1,8 +1,12 @@
-'use client';
-
+import type { Metadata } from 'next';
 import GlobalErrorShell, {
   GLOBAL_ERROR_STYLES,
 } from '@/components/ui/GlobalErrorShell';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://vintlgvard.com'),
+  title: '404 — Page Not Found | VintlGvard',
+};
 
 const LINK: React.CSSProperties = {
   display: 'inline-flex',
@@ -12,11 +16,9 @@ const LINK: React.CSSProperties = {
   border: '2px solid rgba(240,235,227,0.1)',
   background: 'rgba(240,235,227,0.03)',
   padding: '10px 20px',
-  fontFamily: 'monospace',
-  fontSize: 11,
-  textTransform: 'uppercase',
-  letterSpacing: '0.2em',
-  color: '#6b7b6b',
+  fontFamily: 'system-ui, sans-serif',
+  fontSize: 13,
+  color: 'var(--muted)',
   textDecoration: 'none',
 };
 
@@ -26,13 +28,7 @@ export default function GlobalNotFound() {
       <head>
         <style>{GLOBAL_ERROR_STYLES}</style>
       </head>
-      <body
-        style={{
-          background: '#0a0f0a',
-          color: '#f0ebe3',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-        }}
-      >
+      <body>
         <GlobalErrorShell
           code="404"
           title="Page not found"
@@ -42,7 +38,7 @@ export default function GlobalNotFound() {
               <br />
               Try going back home.
               <br />
-              <span style={{ color: 'rgba(107,123,107,0.6)' }}>
+              <span style={{ color: 'var(--muted)' }}>
                 Маршрут не найден. Вернитесь на главную.
               </span>
             </>
@@ -50,14 +46,14 @@ export default function GlobalNotFound() {
           terminal={
             <>
               <p>
-                <span style={{ color: 'rgba(255,45,111,0.6)' }}>$</span>{' '}
+                <span style={{ color: 'var(--accent-pink)' }}>$</span>{' '}
                 navigate --to requested_page
               </p>
-              <p style={{ color: 'rgba(255,45,111,0.4)' }}>
+              <p style={{ color: 'var(--accent-pink)', opacity: 0.8 }}>
                 {'>'} Error: ENOENT — route not found
               </p>
               <p>
-                <span style={{ color: 'rgba(255,45,111,0.6)' }}>$</span>{' '}
+                <span style={{ color: 'var(--accent-pink)' }}>$</span>{' '}
                 navigate --to _
               </p>
             </>
@@ -65,7 +61,7 @@ export default function GlobalNotFound() {
           action={
             <a href="/" style={LINK}>
               <span>←</span>
-              <span>Home · На главную</span>
+              <span>Home / На главную</span>
             </a>
           }
         />
