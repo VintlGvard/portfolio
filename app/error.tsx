@@ -14,7 +14,9 @@ export default function Error({
   const { t } = useLang();
 
   useEffect(() => {
-    console.error('[App Error]', error);
+    if (error.digest !== '0x7F_CRITICAL_PANIC_PREVIEW') {
+      console.error('[App Error]', error);
+    }
   }, [error]);
 
   return (

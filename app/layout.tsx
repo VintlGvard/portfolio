@@ -59,6 +59,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth overflow-x-clip`}
+      data-scroll-behavior="smooth"
     >
       <body className="font-sans antialiased overflow-x-clip">
         <script
