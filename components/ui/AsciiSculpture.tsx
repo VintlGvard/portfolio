@@ -489,12 +489,12 @@ export default function AsciiSculpture() {
           ref={preRef}
           aria-hidden="true"
           suppressHydrationWarning
-          className="max-w-full overflow-hidden text-center font-mono text-[9px] leading-[10px] tracking-[0.03em] text-accent-pink/90 sm:text-[11px] sm:leading-[12px] md:text-[12px] md:leading-[13px]"
+          className="max-w-full overflow-hidden text-center font-mono text-[9px] leading-[10px] tracking-[0.03em] text-accent-pink sm:text-[11px] sm:leading-[12px] md:text-[12px] md:leading-[13px]"
         />
       </div>
 
       {/* Bottom HUD: Live Telemetry telemetry */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-2 text-[10px] text-muted/60">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-2 text-[10px] text-muted">
         <div className="flex items-center gap-3">
           <span className="text-accent-olive">
             θ: [{angles.ax}°, {angles.ay}°]
@@ -505,7 +505,7 @@ export default function AsciiSculpture() {
         <div className="flex items-center gap-3">
           <span className="text-accent-olive">LAT: 28µs</span>
           <span className="text-foreground/20">|</span>
-          <span className="text-foreground/80">{mskTime} MSK</span>
+          <span className="text-foreground">{mskTime} MSK</span>
         </div>
       </div>
     </div>

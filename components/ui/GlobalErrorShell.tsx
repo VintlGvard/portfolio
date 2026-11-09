@@ -4,7 +4,7 @@ export const GLOBAL_ERROR_STYLES = `
   :root {
     --background: #0a0f0a;
     --foreground: #f0ebe3;
-    --paper-2: #101610;
+    --paper-2: #121812;
     --accent-pink: #ff2d6f;
     --accent-olive: #4e824e;
     --muted: #8b9b8b;

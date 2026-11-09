@@ -98,7 +98,7 @@ export default function Projects() {
                       <span
                         className={`border px-1.5 py-0.5 font-mono text-xs font-semibold transition-colors duration-200 ${
                           idx % 2 === 0
-                            ? 'border-accent-pink/30 bg-paper-2 text-accent-pink group-hover:border-accent-pink group-hover:bg-accent-pink group-hover:text-paper'
+                            ? 'border-accent-pink/40 bg-paper-2 text-accent-pink group-hover:border-accent-pink group-hover:bg-accent-pink group-hover:text-paper'
                             : 'border-accent-olive/40 bg-paper-2 text-accent-olive group-hover:border-accent-olive group-hover:bg-accent-olive group-hover:text-paper'
                         }`}
                       >
@@ -107,8 +107,8 @@ export default function Projects() {
                       <span
                         className={`mt-1 hidden font-mono text-[8px] sm:block ${
                           idx % 2 === 0
-                            ? 'text-muted/30 group-hover:text-accent-pink/60'
-                            : 'text-muted/30 group-hover:text-accent-olive/70'
+                            ? 'text-muted group-hover:text-accent-pink'
+                            : 'text-muted group-hover:text-accent-olive'
                         }`}
                         aria-hidden="true"
                       >
@@ -133,19 +133,19 @@ export default function Projects() {
                           </a>
                         )}
                         {p.status === 'in_progress' ? (
-                          <span className="inline-flex items-center gap-1.5 border border-accent-olive/60 bg-accent-olive/15 px-2.5 py-0.5 text-xs text-foreground/90">
+                          <span className="inline-flex items-center gap-1.5 border border-accent-olive bg-accent-olive/10 px-2.5 py-0.5 text-xs text-foreground">
                             <span className="h-1.5 w-1.5 bg-accent-olive motion-safe:animate-pulse" aria-hidden="true" />
                             <code className="font-mono text-xs text-accent-olive">{t.projects.inProgressBadge}</code>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 border border-foreground/15 bg-paper-2 px-2.5 py-0.5 text-xs text-foreground/90 transition-colors group-hover:border-accent-pink/40">
+                          <span className="inline-flex items-center gap-1.5 border border-foreground/15 bg-paper-2 px-2.5 py-0.5 text-xs text-foreground transition-colors group-hover:border-accent-pink">
                             <span className="h-1.5 w-1.5 bg-accent-pink motion-safe:animate-pulse" aria-hidden="true" />
                             <code className="font-mono text-xs text-accent-pink">LIVE</code>
                           </span>
                         )}
                       </h3>
 
-                      <p className="max-w-xl text-sm font-light leading-relaxed text-muted transition-colors group-hover:text-foreground/90">
+                      <p className="max-w-xl text-sm font-light leading-relaxed text-muted transition-colors group-hover:text-foreground">
                         {p.desc[lang]}
                       </p>
 
@@ -160,8 +160,8 @@ export default function Projects() {
                               rel="noopener noreferrer"
                               className={`group/btn relative z-20 inline-flex items-center border bg-paper-2 px-3 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80 ${
                                 idx % 2 === 0
-                                  ? 'border-foreground/20 text-foreground/80 hover:border-accent-pink hover:bg-accent-pink hover:text-paper'
-                                  : 'border-foreground/20 text-foreground/80 hover:border-accent-olive hover:bg-accent-olive hover:text-paper'
+                                  ? 'border-foreground/20 text-foreground hover:border-accent-pink hover:bg-accent-pink hover:text-paper'
+                                  : 'border-foreground/20 text-foreground hover:border-accent-olive hover:bg-accent-olive hover:text-paper'
                               }`}
                             >
                               {s.label[lang]}
@@ -174,10 +174,10 @@ export default function Projects() {
 
                   <div className="flex items-center gap-4 self-start md:self-center">
                     <div className="flex flex-col items-start font-mono text-xs md:items-end">
-                      <span className="mb-0.5 text-[10px] text-muted/50">
+                      <span className="mb-0.5 text-[10px] text-muted">
                         {'//'} {t.projects.stack}
                       </span>
-                      <span className="text-muted/80 transition-colors group-hover:text-foreground">
+                      <span className="text-muted transition-colors group-hover:text-foreground">
                         {p.tech}
                       </span>
                     </div>

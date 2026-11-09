@@ -77,18 +77,18 @@ export default function Loading() {
             <span className="text-foreground/20">|</span>
             <span className="text-accent-pink">[0x7F]</span>
           </div>
-          <span className="font-mono text-accent-pink/80">{SPINNER_FRAMES[frame]}</span>
+          <span className="font-mono text-accent-pink">{SPINNER_FRAMES[frame]}</span>
         </div>
 
         {/* ASCII Radar View */}
         <div className="my-4 flex flex-col items-center justify-center py-2 text-center">
-          <div className="relative mb-3 flex h-16 w-16 items-center justify-center border border-accent-pink/30 bg-accent-pink/[0.04]">
+          <div className="relative mb-3 flex h-16 w-16 items-center justify-center border border-accent-pink/40 bg-accent-pink/10">
             <div className="absolute inset-1 border border-accent-olive/30 border-dashed motion-safe:animate-[spin_6s_linear_infinite]" />
             <span className="font-mono text-2xl text-accent-pink drop-shadow-glow-pink-sm">
               {SPINNER_FRAMES[frame]}
             </span>
           </div>
-          <p className="font-mono text-xs text-foreground/90">
+          <p className="font-mono text-xs text-foreground">
             {t.loading.text}
             <span className="text-accent-pink motion-safe:animate-pulse">_</span>
           </p>
@@ -107,12 +107,12 @@ export default function Loading() {
         </div>
 
         {/* Live Boot Stream */}
-        <div className="mt-4 border-t border-foreground/10 pt-3 text-[10px] text-muted/60">
+        <div className="mt-4 border-t border-foreground/10 pt-3 text-[10px] text-muted">
           <div className="space-y-1">
             <p>
               <span className="text-accent-olive">&gt;</span> {BOOT_LOGS[frame % BOOT_LOGS.length]}
             </p>
-            <p className="text-muted/40">
+            <p className="text-muted">
               <span className="text-accent-pink">&gt;</span> MEM_MAP: 0x0000 - 0x7FFF [OK]
             </p>
           </div>

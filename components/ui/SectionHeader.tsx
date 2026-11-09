@@ -24,8 +24,8 @@ export default function SectionHeader({
       className={`mb-12 flex items-center gap-3 sm:mb-16 ${className}`}
     >
       <div className="flex items-center gap-1.5 font-mono text-xs text-accent-pink sm:text-sm">
-        <span className="text-muted/40">{'//'}</span>
-        <span className="border border-accent-pink/30 bg-accent-pink/[0.05] px-1.5 py-0.5 shadow-glow-pink-sm">
+        <span className="text-muted">{'//'}</span>
+        <span className="border border-accent-pink/30 bg-accent-pink/10 px-1.5 py-0.5 shadow-glow-pink-sm">
           {index}
         </span>
       </div>
@@ -43,10 +43,10 @@ export default function SectionHeader({
         </div>
       </div>
       <div className="flex items-center gap-1.5 text-xs text-muted">
-        <span className="font-mono text-muted/40">[</span>
-        <span className="font-mono font-medium text-foreground/90">{label}</span>
-        <span className="font-mono text-muted/40">]</span>
-        <span className="ml-1 hidden font-mono text-[10px] text-accent-pink/50 sm:inline">
+        <span className="font-mono text-muted">[</span>
+        <span className="font-mono font-medium text-foreground">{label}</span>
+        <span className="font-mono text-muted">]</span>
+        <span className="ml-1 hidden font-mono text-[10px] text-accent-pink sm:inline">
           ░▒▓
         </span>
       </div>

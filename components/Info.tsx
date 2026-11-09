@@ -11,7 +11,7 @@ const COLORS = [
   {
     color: 'text-accent-pink',
     hoverColor: 'group-hover:text-accent-pink',
-    indexColor: 'text-accent-pink/60',
+    indexColor: 'text-accent-pink',
     borderColor: 'hover:border-accent-pink',
     crossColor: 'text-accent-pink',
   },
@@ -23,14 +23,14 @@ const COLORS = [
     crossColor: 'text-accent-olive',
   },
   {
-    color: 'text-accent-pink/90',
+    color: 'text-accent-pink',
     hoverColor: 'group-hover:text-accent-pink',
-    indexColor: 'text-accent-pink/60',
+    indexColor: 'text-accent-pink',
     borderColor: 'hover:border-accent-pink',
     crossColor: 'text-accent-pink',
   },
   {
-    color: 'text-accent-olive/90',
+    color: 'text-accent-olive',
     hoverColor: 'group-hover:text-accent-olive',
     indexColor: 'text-accent-olive',
     borderColor: 'hover:border-accent-olive',
@@ -91,11 +91,11 @@ export default function Info() {
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
             className="space-y-6"
           >
-            <div className="flex items-center gap-2 text-[11px] text-muted/60">
+            <div className="flex items-center gap-2 text-[11px] text-muted">
               <span className="h-1.5 w-1.5 motion-safe:animate-pulse bg-accent-pink" />
               <span className="font-mono">[0x7F]</span>
               <span className="text-foreground/20">|</span>
-              <span className="text-accent-pink/80">Clearance: Root</span>
+              <span className="text-accent-pink">Clearance: Root</span>
             </div>
 
             <h2 className="text-3xl font-bold leading-tight tracking-[-0.02em] uppercase sm:text-4xl">
@@ -107,28 +107,28 @@ export default function Info() {
 
             <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               <div className="group border-l-2 border-accent-pink/30 pl-4 transition-colors duration-200 hover:border-accent-pink motion-safe:transition-transform motion-safe:hover:translate-x-1.5">
-                <span className="font-mono text-xs text-accent-pink/70 transition-colors group-hover:text-accent-pink">
+                <span className="font-mono text-xs text-accent-pink transition-colors group-hover:text-accent-pink">
                   &gt; [SYS_NOTE_01]:
                 </span>
-                <p className="mt-1 font-light transition-colors group-hover:text-foreground/90">{t.info.p1}</p>
+                <p className="mt-1 font-light transition-colors group-hover:text-foreground">{t.info.p1}</p>
               </div>
 
               <div className="group border-l-2 border-accent-olive/40 pl-4 transition-colors duration-200 hover:border-accent-olive motion-safe:transition-transform motion-safe:hover:translate-x-1.5">
                 <span className="font-mono text-xs text-accent-olive transition-colors group-hover:text-accent-olive">
                   &gt; [SYS_NOTE_02]:
                 </span>
-                <p className="mt-1 font-light transition-colors group-hover:text-foreground/90">{t.info.p2}</p>
+                <p className="mt-1 font-light transition-colors group-hover:text-foreground">{t.info.p2}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-muted/60">
+            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-muted">
               <span className="border border-foreground/10 bg-paper-2 px-2 py-0.5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5">
                 OS: <code className="font-mono text-accent-olive">Arch Linux</code>
               </span>
               <span className="border border-foreground/10 bg-paper-2 px-2 py-0.5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5">
-                IPC: <code className="font-mono text-accent-pink/80">UNIX Domain</code>
+                IPC: <code className="font-mono text-accent-pink">UNIX Domain</code>
               </span>
-              <span className="font-mono text-accent-olive/70">░▒▓█</span>
+              <span className="font-mono text-accent-olive">░▒▓█</span>
             </div>
           </motion.div>
 
@@ -169,7 +169,7 @@ export default function Info() {
                       {point.title}
                     </span>
                   </h3>
-                  <p className="text-sm font-light leading-relaxed text-muted transition-colors group-hover:text-foreground/90">
+                  <p className="text-sm font-light leading-relaxed text-muted transition-colors group-hover:text-foreground">
                     {point.text}
                   </p>
                 </motion.div>
@@ -191,11 +191,11 @@ export default function Info() {
           <div className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-2.5 w-2.5 border-b-2 border-l-2 border-accent-olive" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-2.5 w-2.5 border-b-2 border-r-2 border-accent-pink" aria-hidden="true" />
 
-          <div className="mb-2 flex items-center justify-between text-[11px] text-muted/50">
+          <div className="mb-2 flex items-center justify-between text-[11px] text-muted">
             <span>{'//'} Transmission record</span>
             <span className="text-accent-olive">[0x7F_DIRECTIVE]</span>
           </div>
-          <p className="font-sans text-sm font-light text-foreground/80 sm:text-base">
+          <p className="font-sans text-sm font-light text-foreground sm:text-base">
             &ldquo;{t.info.quote}&rdquo;
           </p>
         </motion.div>

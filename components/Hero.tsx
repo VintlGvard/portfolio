@@ -57,9 +57,9 @@ export default function Hero() {
           <span className="h-1.5 w-1.5 bg-accent-olive motion-safe:animate-pulse" />
           <span className="font-semibold text-foreground">System: <span className="text-accent-olive">Online</span></span>
           <span className="text-foreground/20">|</span>
-          <span className="text-muted/70">Protocol: Kinetic ASCII</span>
+          <span className="text-muted">Protocol: Kinetic ASCII</span>
         </div>
-        <div className="hidden text-muted/60 md:block">
+        <div className="hidden text-muted md:block">
           <code>arch-linux x86_64</code> <span className="text-foreground/20">/</span> <code>nextjs-app</code>
         </div>
         <div className="font-mono text-accent-olive">

@@ -19,22 +19,22 @@ const TECH_CATEGORIES_META = [
   {
     color: 'bg-accent-pink',
     labelColor: 'text-accent-pink',
-    branchColor: 'text-accent-pink/60',
+    branchColor: 'text-accent-pink',
   },
   {
     color: 'bg-accent-olive',
     labelColor: 'text-accent-olive',
-    branchColor: 'text-accent-olive/80',
+    branchColor: 'text-accent-olive',
   },
   {
-    color: 'bg-accent-pink/80',
-    labelColor: 'text-accent-pink/90',
-    branchColor: 'text-accent-pink/60',
+    color: 'bg-accent-pink',
+    labelColor: 'text-accent-pink',
+    branchColor: 'text-accent-pink',
   },
   {
-    color: 'bg-accent-olive/80',
-    labelColor: 'text-accent-olive/90',
-    branchColor: 'text-accent-olive/80',
+    color: 'bg-accent-olive',
+    labelColor: 'text-accent-olive',
+    branchColor: 'text-accent-olive',
   },
 ] as const;
 
@@ -118,11 +118,11 @@ export default function Skills() {
             <div className="absolute bottom-0 right-0 z-20 h-4 w-4 border-b-2 border-r-2 border-accent-pink" aria-hidden="true" />
 
             {/* Viewport Top Telemetry Bar */}
-            <div className="absolute top-2.5 left-3.5 z-20 flex items-center gap-2 text-[10px] text-muted/60" aria-hidden="true">
+            <div className="absolute top-2.5 left-3.5 z-20 flex items-center gap-2 text-[10px] text-muted" aria-hidden="true">
               <span className="h-1.5 w-1.5 motion-safe:animate-pulse bg-accent-olive" />
               <span>Nodes: <code className="font-mono text-accent-olive">32</code></span>
               <span className="text-foreground/20">|</span>
-              <span>Projection: <code className="font-mono text-accent-pink/80">3D_SPHERE</code></span>
+              <span>Projection: <code className="font-mono text-accent-pink">3D_SPHERE</code></span>
             </div>
 
             <div className="relative z-0 flex h-full w-full items-center justify-center">
@@ -181,7 +181,7 @@ export default function Skills() {
                         <p className={`text-xs ${meta.labelColor}`}>
                           {item.label}
                         </p>
-                        <p className="text-sm font-medium tracking-tight text-foreground/80">
+                        <p className="text-sm font-medium tracking-tight text-foreground">
                           {item.tech}
                         </p>
                       </div>
@@ -193,7 +193,7 @@ export default function Skills() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-4 space-y-3 border-l-2 border-accent-olive/40 bg-accent-olive/[0.05] p-5 font-mono text-xs sm:mt-8"
+              className="mt-4 space-y-3 border-l-2 border-accent-olive bg-accent-olive/10 p-5 font-mono text-xs sm:mt-8"
             >
               <div className="flex justify-between text-accent-olive">
                 <span className="font-semibold">{t.skills.fitLabel}</span>
@@ -202,7 +202,7 @@ export default function Skills() {
               <div className="relative h-[2px] w-full overflow-hidden bg-foreground/10">
                 <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-r from-accent-pink via-accent-olive to-accent-pink motion-safe:animate-pulse" />
               </div>
-              <p className="text-xs leading-tight text-muted/70 normal-case">
+              <p className="text-xs leading-tight text-muted normal-case">
                 {t.skills.fitNote}
               </p>
             </motion.div>

@@ -97,20 +97,20 @@ export default function ErrorCard({
 
         {/* Cyber Terminal Output */}
         <div className="my-6 border border-foreground/15 bg-background/90 p-4 font-mono text-xs shadow-inner">
-          <div className="mb-2.5 flex items-center justify-between border-b border-foreground/10 pb-2 text-[10px] text-muted/60">
+          <div className="mb-2.5 flex items-center justify-between border-b border-foreground/10 pb-2 text-[10px] text-muted">
             <div className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-pink/80" />
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-olive/80" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-pink" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-olive" />
               <span className="h-1.5 w-1.5 rounded-full bg-foreground/30" />
               <span className="ml-1">tty1 // fault_dump</span>
             </div>
             <span>SIG_ABRT</span>
           </div>
 
-          <div className="space-y-1.5 text-muted/80 leading-relaxed">
+          <div className="space-y-1.5 text-muted leading-relaxed">
             {terminal}
             {digest && (
-              <p className="pt-1 text-[10px] text-muted/50 border-t border-foreground/5">
+              <p className="pt-1 text-[10px] text-muted border-t border-foreground/5">
                 digest: <code className="font-mono text-accent-olive">{digest}</code>
               </p>
             )}

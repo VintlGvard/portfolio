@@ -85,7 +85,7 @@ export default function Navbar() {
               {isActive && (
                 <motion.div
                   layoutId="nav-active-indicator"
-                  className="absolute inset-0.5 z-0 border border-accent-pink/40 bg-accent-pink/[0.12] shadow-glow-pink-nav"
+                  className="absolute inset-0.5 z-0 border border-accent-pink/40 bg-accent-pink/10 shadow-glow-pink-nav"
                   transition={
                     prefersReducedMotion
                       ? { duration: 0 }

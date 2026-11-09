@@ -36,10 +36,10 @@ export default function AsciiTicker({
       aria-hidden="true"
       className={`relative w-full overflow-hidden select-none border-y border-foreground/10 py-1.5 font-mono text-[10px] sm:text-xs ${
         variant === 'primary'
-          ? 'bg-accent-pink/[0.04] text-accent-pink'
+          ? 'bg-accent-pink/10 text-accent-pink'
           : variant === 'olive'
-            ? 'bg-accent-olive/[0.08] text-accent-olive'
-            : 'bg-paper-2 text-muted/60'
+            ? 'bg-accent-olive/10 text-accent-olive'
+            : 'bg-paper-2 text-muted'
       } ${className}`}
     >
       <div className="flex w-max motion-safe:animate-marquee whitespace-nowrap hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">

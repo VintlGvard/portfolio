@@ -139,12 +139,12 @@ export default function Contact() {
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-pink hover:shadow-glow-pink motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
+              <div className="mb-3 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-2">
                   <span className="font-mono font-semibold text-accent-pink">[01]</span>
-                  <span className="font-semibold text-foreground/80">{t.contact.primaryContact}</span>
+                  <span className="font-semibold text-foreground">{t.contact.primaryContact}</span>
                 </span>
-                <span className="text-[11px] text-muted/50">Port: <code className="font-mono">25/SMTP</code></span>
+                <span className="text-[11px] text-muted">Port: <code className="font-mono">25/SMTP</code></span>
               </div>
 
               <div className="my-2">
@@ -171,15 +171,15 @@ export default function Contact() {
                 </button>
                 <a
                   href="mailto:me@vintlgvard.com"
-                  className="cursor-pointer whitespace-nowrap border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-accent-pink hover:bg-accent-pink/10 hover:text-accent-pink focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
+                  className="cursor-pointer whitespace-nowrap border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-accent-pink hover:bg-accent-pink/10 hover:text-accent-pink focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
                 >
                   {t.contact.openMail}
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted/50">
-                <span>{t.contact.location} <code className="font-mono text-foreground/70">{t.contact.locationValue}</code></span>
-                <span>{t.contact.time} <code className="font-mono text-foreground/70">{mskTime} MSK</code></span>
+              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted">
+                <span>{t.contact.location} <code className="font-mono text-foreground">{t.contact.locationValue}</code></span>
+                <span>{t.contact.time} <code className="font-mono text-foreground">{mskTime} MSK</code></span>
               </div>
             </div>
           </motion.div>
@@ -190,10 +190,10 @@ export default function Contact() {
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-pink hover:shadow-glow-pink motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
+              <div className="mb-3 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-2">
                   <span className="font-mono font-semibold text-accent-pink">[02]</span>
-                  <span className="font-semibold text-foreground/80">Telegram</span>
+                  <span className="font-semibold text-foreground">Telegram</span>
                 </span>
                 <span className="flex items-center gap-1.5 text-[11px] text-accent-pink">
                   <span className="h-1.5 w-1.5 bg-accent-pink motion-safe:animate-pulse" aria-hidden="true" />
@@ -228,9 +228,9 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted/50">
-                <span>Network: <code className="font-mono text-foreground/70">t.me</code></span>
-                <span>Status: <code className="font-mono text-accent-pink/80">ONLINE</code></span>
+              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted">
+                <span>Network: <code className="font-mono text-foreground">t.me</code></span>
+                <span>Status: <code className="font-mono text-accent-pink">ONLINE</code></span>
               </div>
             </div>
           </motion.div>
@@ -241,12 +241,12 @@ export default function Contact() {
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-olive hover:shadow-glow-olive motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
+              <div className="mb-3 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-2">
                   <span className="font-mono font-semibold text-accent-olive">[03]</span>
-                  <span className="font-semibold text-foreground/80">GitHub</span>
+                  <span className="font-semibold text-foreground">GitHub</span>
                 </span>
-                <span className="text-[11px] text-muted/50">Channel: <code className="font-mono text-accent-olive">PUBLIC_REPOS</code></span>
+                <span className="text-[11px] text-muted">Channel: <code className="font-mono text-accent-olive">PUBLIC_REPOS</code></span>
               </div>
 
               <div className="my-2">
@@ -270,14 +270,14 @@ export default function Contact() {
                   href="https://github.com/VintlGvard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-accent-olive hover:bg-accent-olive hover:text-paper focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
+                  className="inline-flex items-center border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-accent-olive hover:bg-accent-olive hover:text-paper focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
                 >
                   GitHub
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted/50">
-                <span>Network: <code className="font-mono text-foreground/70">github.com</code></span>
+              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted">
+                <span>Network: <code className="font-mono text-foreground">github.com</code></span>
                 <span>Sync: <code className="font-mono text-accent-olive">ACTIVE</code></span>
               </div>
             </div>
@@ -289,12 +289,12 @@ export default function Contact() {
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-olive hover:shadow-glow-olive motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
+              <div className="mb-3 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-2">
                   <span className="font-mono font-semibold text-accent-olive">[04]</span>
-                  <span className="font-semibold text-foreground/80">GitLab</span>
+                  <span className="font-semibold text-foreground">GitLab</span>
                 </span>
-                <span className="text-[11px] text-muted/50">Channel: <code className="font-mono">HOST_MIRROR</code></span>
+                <span className="text-[11px] text-muted">Channel: <code className="font-mono">HOST_MIRROR</code></span>
               </div>
 
               <div className="my-2">
@@ -318,14 +318,14 @@ export default function Contact() {
                   href="https://gitlab.com/vintlgvard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-accent-olive hover:bg-accent-olive/10 hover:text-accent-olive focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
+                  className="inline-flex items-center border border-foreground/20 bg-background px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-accent-olive hover:bg-accent-olive/10 hover:text-accent-olive focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 motion-safe:transition-transform active:opacity-80"
                 >
                   GitLab
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted/50">
-                <span>Network: <code className="font-mono text-foreground/70">gitlab.com</code></span>
+              <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted">
+                <span>Network: <code className="font-mono text-foreground">gitlab.com</code></span>
                 <span>Status: <code className="font-mono text-accent-olive">STANDBY</code></span>
               </div>
             </div>

@@ -178,9 +178,9 @@ export default function CustomCursor() {
         <div
           className={`relative h-8 w-8 motion-safe:transition-transform motion-safe:transition-colors duration-200 ease-out ${
             isClicking
-              ? 'scale-75 border border-accent-pink bg-accent-pink/20'
+              ? 'scale-75 border border-accent-pink bg-accent-pink/10'
               : isHovering
-                ? 'scale-125 border border-accent-pink/60 bg-accent-pink/[0.04]'
+                ? 'scale-125 border border-accent-pink bg-accent-pink/10'
                 : 'scale-100 border border-foreground/20'
           }`}
           style={{ borderRadius: '0' }}
