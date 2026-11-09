@@ -25,9 +25,9 @@ export default function Error({
       terminal={
         <>
           <p>
-            <span className="text-accent-pink/70">!</span> FatalException: Runtime panic in component pipeline
+            <span className="text-accent-pink">!</span> FatalException: Runtime panic in component pipeline
           </p>
-          <p className="text-muted/60">
+          <p className="text-muted">
             &gt; Core dump captured. State recovery sequence standby.
           </p>
         </>
@@ -37,7 +37,7 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="group relative inline-flex cursor-pointer items-center gap-2 border border-accent-pink bg-accent-pink/10 px-6 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-all duration-200 hover:border-accent-pink hover:bg-accent-pink hover:text-paper hover:shadow-[0_0_25px_rgba(255,45,111,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:scale-95"
+          className="group relative inline-flex cursor-pointer items-center gap-2 border border-accent-pink bg-accent-pink/10 px-6 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-accent-pink hover:bg-accent-pink hover:text-paper hover:shadow-glow-pink-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:scale-95"
           style={{ borderRadius: '0' }}
         >
           <span className="transition-transform duration-300 group-hover:rotate-180">
