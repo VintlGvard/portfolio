@@ -8,9 +8,9 @@ export default function DividerVertical({
   return (
     <div
       aria-hidden="true"
-      className={`hidden md:block w-[2px] bg-foreground/10 ${className}`}
+      className={`relative hidden md:flex flex-col items-center w-[2px] self-stretch overflow-hidden bg-foreground/10 ${className}`}
     >
-      <div className="h-1/3 w-full bg-accent-pink/30" />
+      <div className="h-1/3 w-full bg-gradient-to-b from-transparent via-accent-pink to-transparent motion-safe:animate-data-flow" />
     </div>
   );
 }

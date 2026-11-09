@@ -23,7 +23,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       </a>
       <LanguageSwitcher />
       <ClientCursorWrapper />
-      <main id="main" className="pb-[80px]">
+      <main id="main" className="relative z-10 pb-[80px]">
         {children}
       </main>
       <Navbar />

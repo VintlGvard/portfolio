@@ -54,9 +54,14 @@ export default function Navbar() {
     <div className="pointer-events-none fixed bottom-4 left-0 z-[100] flex w-full justify-center px-2 font-sans sm:bottom-10 sm:px-4">
       <nav
         aria-label={t.navAria}
-        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/10 bg-background/80 p-1 backdrop-blur-xl transition-all duration-500 hover:border-foreground/20 sm:gap-0 sm:p-1"
+        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/10 bg-background p-1 transition-colors duration-200 hover:border-foreground/20 sm:gap-0 sm:p-1"
         style={{ borderRadius: '0' }}
       >
+        <span className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
+        <span className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink" aria-hidden="true">+</span>
+        <span className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/30" aria-hidden="true">+</span>
+        <span className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-foreground/30" aria-hidden="true">+</span>
+
         <div className="absolute inset-x-0 -top-[2px] h-[2px] bg-gradient-to-r from-transparent via-accent-pink/40 to-transparent" />
 
         {t.nav.map((item) => {
@@ -68,14 +73,14 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? 'location' : undefined}
-              className={`group relative px-3 py-2 transition-all duration-300 sm:px-5 sm:py-2.5 ${
+              className={`group relative px-3 py-2 transition-colors duration-200 active:opacity-80 sm:px-5 sm:py-2.5 ${
                 isActive
                   ? 'text-foreground'
                   : 'text-muted hover:text-foreground'
               }`}
               style={{ borderRadius: '0' }}
             >
-              <span className="relative z-10 font-mono text-[9px] font-medium uppercase tracking-[0.2em] sm:text-[10px] sm:tracking-[0.25em]">
+              <span className="relative z-10 font-sans text-xs font-medium">
                 {item.label}
               </span>
 
@@ -92,16 +97,14 @@ export default function Navbar() {
               )}
 
               <div
-                className={`absolute bottom-0 left-0 right-0 z-0 bg-accent-pink/10 transition-all duration-500 ${
-                  isActive ? 'h-full' : 'h-0 group-hover:h-full'
+                className={`absolute inset-0 z-0 bg-accent-pink/10 transition-opacity duration-200 ${
+                  isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                 }`}
               />
             </Link>
           );
         })}
       </nav>
-
-      <div className="pointer-events-none absolute -bottom-6 left-1/2 -z-10 h-20 w-64 -translate-x-1/2 bg-accent-pink/5 blur-[50px] opacity-40" />
     </div>
   );
 }

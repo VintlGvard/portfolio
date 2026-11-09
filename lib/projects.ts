@@ -1,5 +1,10 @@
 export type ProjectStatus = 'live' | 'in_progress';
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
 export interface Project {
   id: string;
   title: { en: string; ru: string };
@@ -8,11 +13,29 @@ export interface Project {
   link: string;
   secondaryLinks?: { label: { en: string; ru: string }; href: string }[];
   status: ProjectStatus;
+  metrics?: ProjectMetric[];
 }
 
 export const PROJECTS: Project[] = [
   {
     id: '01',
+    title: { en: 'LugoTUI', ru: 'LugoTUI' },
+    desc: {
+      en: 'Declarative, Lua-driven Terminal UI Engine for Go with instant Live Hot-Reload, Flexbox layout and AI Agent IPC',
+      ru: 'Декларативный Terminal UI движок на Go с разметкой на Lua, мгновенным Live Hot-Reload, Flexbox и IPC для AI-агентов',
+    },
+    tech: 'Go · Lua · Terminal UI · IPC',
+    link: 'https://github.com/VintlGvard/LugoTUI',
+    secondaryLinks: [
+      {
+        label: { en: 'pkg.go.dev', ru: 'pkg.go.dev' },
+        href: 'https://pkg.go.dev/github.com/VintlGvard/LugoTUI/tui',
+      },
+    ],
+    status: 'live',
+  },
+  {
+    id: '02',
     title: { en: 'BreweryX Recipe Generator', ru: 'BreweryX Recipe Generator' },
     desc: {
       en: 'YAML recipe generator for BreweryX: form, live preview and config export right in the browser',
@@ -23,7 +46,7 @@ export const PROJECTS: Project[] = [
     status: 'live',
   },
   {
-    id: '02',
+    id: '03',
     title: { en: 'Steam PricePerHour', ru: 'Steam PricePerHour' },
     desc: {
       en: 'Browser extension: price-per-hour badges on game pages, search, bundles and the Steam front page. Supports every official Steam currency',
@@ -44,7 +67,7 @@ export const PROJECTS: Project[] = [
     status: 'live',
   },
   {
-    id: '03',
+    id: '04',
     title: { en: 'Next case', ru: 'Следующий кейс' },
     desc: {
       en: 'Currently in development. Follow updates on GitHub.',

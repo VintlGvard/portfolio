@@ -3,6 +3,13 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+const COLORS = {
+  background: '#0a0f0a',
+  foreground: '#f0ebe3',
+  accent: '#ff2d6f',
+  muted: '#8b9b8b',
+};
+
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -13,8 +20,8 @@ export default function OpengraphImage() {
           justifyContent: 'center',
           width: '100%',
           height: '100%',
-          background: '#0a0f0a',
-          color: '#f0ebe3',
+          backgroundColor: COLORS.background,
+          color: COLORS.foreground,
           fontFamily: 'system-ui, sans-serif',
           padding: '80px',
         }}
@@ -23,8 +30,8 @@ export default function OpengraphImage() {
           style={{
             fontFamily: 'monospace',
             fontSize: 28,
-            letterSpacing: '0.4em',
-            color: '#ff2d6f',
+            letterSpacing: '0.1em',
+            color: COLORS.accent,
             marginBottom: 24,
           }}
         >
@@ -39,11 +46,11 @@ export default function OpengraphImage() {
         <div
           style={{
             marginTop: 32,
-            fontSize: 30,
-            color: '#6b7b6b',
+            fontSize: 26,
+            color: COLORS.muted,
           }}
         >
-          MVP · Prototypes · Production with Next.js / React / Node.js / Go / Python
+          MVP, Prototypes and Production with Next.js, React, Node.js, Go and Python
         </div>
       </div>
     ),

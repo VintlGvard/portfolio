@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 const SELECTOR =
-  'a, button, [role="button"], input, textarea, select, [data-cursor-hover]';
+  'a, button, [role="button"], input, textarea, select, [data-cursor-hover], .cursor-pointer';
 const SETTLE_PX = 0.05;
 const OFFSCREEN = { x: -100, y: -100 };
 
@@ -66,8 +66,8 @@ export default function CustomCursor() {
     };
 
     const animate = () => {
-      trailPos.current.x += (pos.current.x - trailPos.current.x) * 0.15;
-      trailPos.current.y += (pos.current.y - trailPos.current.y) * 0.15;
+      trailPos.current.x += (pos.current.x - trailPos.current.x) * 0.18;
+      trailPos.current.y += (pos.current.y - trailPos.current.y) * 0.18;
 
       const dx = pos.current.x - trailPos.current.x;
       const dy = pos.current.y - trailPos.current.y;
@@ -149,6 +149,7 @@ export default function CustomCursor() {
 
   return (
     <>
+      {/* Precision Core Aim */}
       <div
         ref={cursorRef}
         aria-hidden="true"
@@ -156,17 +157,18 @@ export default function CustomCursor() {
         style={{ willChange: 'transform' }}
       >
         <div
-          className={`transition-all duration-150 ease-out ${
+          className={`h-2.5 w-2.5 motion-safe:transition-transform motion-safe:transition-colors duration-100 ease-out ${
             isClicking
-              ? 'h-2 w-2 bg-accent-pink'
+              ? 'scale-125 bg-accent-pink'
               : isHovering
-                ? 'h-8 w-8 border-2 border-accent-pink bg-accent-pink/10'
-                : 'h-3 w-3 bg-foreground'
+                ? 'scale-75 bg-accent-pink'
+                : 'scale-100 bg-foreground'
           }`}
-          style={{ borderRadius: isHovering ? '0' : '50%' }}
+          style={{ borderRadius: '0' }}
         />
       </div>
 
+      {/* Outer Tactical Reticle */}
       <div
         ref={trailRef}
         aria-hidden="true"
@@ -174,13 +176,19 @@ export default function CustomCursor() {
         style={{ willChange: 'transform' }}
       >
         <div
-          className={`transition-all duration-300 ease-out ${
-            isHovering
-              ? 'h-16 w-16 border border-accent-pink/30'
-              : 'h-10 w-10 border border-foreground/10'
+          className={`relative h-8 w-8 motion-safe:transition-transform motion-safe:transition-colors duration-200 ease-out ${
+            isClicking
+              ? 'scale-75 border border-accent-pink bg-accent-pink/20'
+              : isHovering
+                ? 'scale-125 border border-accent-pink/60 bg-accent-pink/[0.04]'
+                : 'scale-100 border border-foreground/20'
           }`}
           style={{ borderRadius: '0' }}
-        />
+        >
+          {/* Reticle corner notches */}
+          <div className="absolute -left-[1px] -top-[1px] h-1.5 w-1.5 border-t border-l border-accent-pink" />
+          <div className="absolute -right-[1px] -bottom-[1px] h-1.5 w-1.5 border-b border-r border-accent-pink" />
+        </div>
       </div>
     </>
   );
