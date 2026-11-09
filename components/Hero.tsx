@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-dvh flex-col overflow-hidden bg-background p-4 pt-[10dvh] text-foreground sm:p-6 sm:pt-[12dvh]"
+      className="relative flex min-h-dvh flex-col overflow-hidden p-4 pt-[10dvh] text-foreground sm:p-6 sm:pt-[12dvh]"
     >
       {/* Top telemetry status line */}
       <div className="mx-auto mb-6 flex w-full max-w-[1600px] flex-wrap items-center justify-between border-b border-foreground/10 pb-3 text-[11px] text-muted sm:text-xs">

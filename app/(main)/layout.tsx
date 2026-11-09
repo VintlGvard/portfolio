@@ -24,6 +24,20 @@ export default function MainLayout({ children }: MainLayoutProps) {
       <LanguageSwitcher />
       <ClientCursorWrapper />
       <main id="main" className="relative z-10 pb-[80px]">
+        {/* Continuous background cyber grid across all sections */}
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.025]"
+          aria-hidden="true"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                'linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px)',
+              backgroundSize: '80px 80px',
+            }}
+          />
+        </div>
         {children}
       </main>
       <Navbar />
