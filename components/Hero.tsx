@@ -174,12 +174,15 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      <div className="pointer-events-none absolute right-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 [container-type:size] sm:right-12 sm:block">
-        <div className="h-20 w-full bg-accent-pink motion-safe:animate-scan" />
+      <div className="pointer-events-none absolute right-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 sm:right-12 sm:block">
+        <div className="h-24 w-full bg-gradient-to-b from-transparent via-accent-pink to-transparent motion-safe:animate-scan" />
       </div>
 
-      <div className="pointer-events-none absolute left-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 [container-type:size] sm:left-12 sm:block">
-        <div className="h-20 w-full bg-accent-olive motion-safe:animate-scan" style={{ animationDelay: '4s' }} />
+      <div className="pointer-events-none absolute left-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 sm:left-12 sm:block">
+        <div
+          className="h-24 w-full bg-gradient-to-b from-transparent via-accent-olive to-transparent motion-safe:animate-scan"
+          style={{ animationDelay: '-4s' }}
+        />
       </div>
     </section>
   );

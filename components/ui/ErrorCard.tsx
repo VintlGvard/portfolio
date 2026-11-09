@@ -25,8 +25,8 @@ export default function ErrorCard({
         <div className="h-full w-full bg-accent-pink/10 motion-safe:animate-scan" />
       </div>
 
-      <div className="pointer-events-none absolute right-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 [container-type:size] sm:right-12 sm:block">
-        <div className="h-20 w-full bg-accent-pink motion-safe:animate-scan" />
+      <div className="pointer-events-none absolute right-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 sm:right-12 sm:block">
+        <div className="h-24 w-full bg-gradient-to-b from-transparent via-accent-pink to-transparent motion-safe:animate-scan" />
       </div>
 
       <div className="absolute top-4 left-4 h-4 w-4 border-t-2 border-l-2 border-accent-pink/30 sm:top-8 sm:left-8" />
