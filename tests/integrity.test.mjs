@@ -12,6 +12,8 @@ test('dictionaries: structural parity between EN and RU', () => {
   assert.equal(en.skills.categories.length, ru.skills.categories.length);
   assert.equal(en.info.points.length, ru.info.points.length);
   assert.equal(en.hero.words.length, ru.hero.words.length);
+  assert.deepEqual(Object.keys(en.contact.cards).sort(), Object.keys(ru.contact.cards).sort());
+  assert.ok(en.info.protocols.length > 0 && ru.info.protocols.length > 0);
 });
 
 test('projects: schema invariants and status-bound link validity', () => {

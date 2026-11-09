@@ -24,6 +24,14 @@ export default function ScrambleText({
     };
   }, []);
 
+  useEffect(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setScrambled(null);
+  }, [text]);
+
   const scramble = useCallback(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setScrambled(null);

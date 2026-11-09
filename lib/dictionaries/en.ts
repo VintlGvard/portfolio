@@ -77,6 +77,7 @@ export const en: Dictionary = {
     ],
     quote:
       'My approach is built on flexibility and finding the most effective ways to implement an idea',
+    protocols: 'Operational protocols',
   },
   contact: {
     header: 'Contact',
@@ -91,6 +92,16 @@ export const en: Dictionary = {
     copy: '⎘ Copy',
     copied: '✓ Copied',
     openMail: 'Open mail…',
+    cards: {
+      emailDesc:
+        'Direct inbox for contracts, engineering, and architecture discussions.',
+      telegramDesc:
+        'Preferred channel for rapid sync, technical exchange, and immediate replies.',
+      githubDesc:
+        'Open-source tools, terminal frameworks, benchmarks, and active codebases.',
+      gitlabDesc:
+        'Secondary mirror, self-hosted services, and infrastructure pipelines.',
+    },
   },
   loading: { text: 'loading' },
   error: {

@@ -155,7 +155,7 @@ export default function Contact() {
                   me@vintlgvard.com
                 </a>
                 <p className="mt-1.5 text-xs font-light text-muted">
-                  Direct inbox for contracts, engineering, and architecture discussions.
+                  {t.contact.cards.emailDesc}
                 </p>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function Contact() {
 
               <div className="mt-4 flex items-center justify-between border-t border-foreground/10 pt-2.5 text-[11px] text-muted/50">
                 <span>{t.contact.location} <code className="font-mono text-foreground/70">{t.contact.locationValue}</code></span>
-                <span>Time: <code className="font-mono text-foreground/70">{mskTime} MSK</code></span>
+                <span>{t.contact.time} <code className="font-mono text-foreground/70">{mskTime} MSK</code></span>
               </div>
             </div>
           </motion.div>
@@ -211,7 +211,7 @@ export default function Contact() {
                   @VintlGvard
                 </a>
                 <p className="mt-1.5 text-xs font-light text-muted">
-                  Preferred channel for rapid sync, technical exchange, and immediate replies.
+                  {t.contact.cards.telegramDesc}
                 </p>
               </div>
             </div>
@@ -259,7 +259,7 @@ export default function Contact() {
                   github.com/VintlGvard
                 </a>
                 <p className="mt-1.5 text-xs font-light text-muted">
-                  Open-source tools, terminal frameworks, benchmarks, and active codebases.
+                  {t.contact.cards.githubDesc}
                 </p>
               </div>
             </div>
@@ -307,7 +307,7 @@ export default function Contact() {
                   gitlab.com/vintlgvard
                 </a>
                 <p className="mt-1.5 text-xs font-light text-muted">
-                  Secondary mirror, self-hosted services, and infrastructure pipelines.
+                  {t.contact.cards.gitlabDesc}
                 </p>
               </div>
             </div>

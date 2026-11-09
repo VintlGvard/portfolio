@@ -143,14 +143,14 @@ export default function Info() {
             className="flex flex-col justify-center space-y-6 md:space-y-8"
           >
             <div className="text-[11px] text-muted/50">
-              {'//'} Operational protocols
+              {'//'} {t.info.protocols}
             </div>
 
             {t.info.points.map((point, index) => {
               const meta = COLORS[index % COLORS.length];
               return (
                 <motion.div
-                  key={point.title}
+                  key={index}
                   variants={itemVariants}
                   className={`group relative border-l-2 border-foreground/10 pl-4 transition-colors duration-200 ${meta.borderColor} motion-safe:transition-transform motion-safe:hover:translate-x-2`}
                 >

@@ -46,6 +46,7 @@ export interface Dictionary {
     p2: string;
     points: { title: string; text: string }[];
     quote: string;
+    protocols: string;
   };
   contact: {
     header: string;
@@ -60,6 +61,12 @@ export interface Dictionary {
     copy: string;
     copied: string;
     openMail: string;
+    cards: {
+      emailDesc: string;
+      telegramDesc: string;
+      githubDesc: string;
+      gitlabDesc: string;
+    };
   };
   loading: { text: string };
   error: {

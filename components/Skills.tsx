@@ -166,7 +166,7 @@ export default function Skills() {
 
                   return (
                     <motion.div
-                      key={item.label}
+                      key={i}
                       variants={fadeUp}
                       className="group flex items-start gap-3 transition-transform duration-200 motion-safe:hover:translate-x-1.5"
                     >

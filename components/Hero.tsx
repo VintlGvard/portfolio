@@ -85,7 +85,7 @@ export default function Hero() {
               <ScrambleText text={t.hero.name} />
             </motion.div>
 
-            <h1 className="max-w-full text-center text-[clamp(2rem,11vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:text-left">
+            <h1 className="max-w-full text-center text-[clamp(2rem,7.5vw,5.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:text-left">
               <motion.span
                 className="mr-[0.3em] inline-block"
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
@@ -136,21 +136,21 @@ export default function Hero() {
                         : { y: -44, opacity: 0, rotate: -2, filter: 'blur(6px)' }
                     }
                     transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease }}
-                    className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0"
+                    className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap sm:left-0 sm:translate-x-0"
                   >
                     <span className="text-accent-pink drop-shadow-[0_0_20px_rgba(255,45,111,0.35)]">
                       {current}
                     </span>
                   </motion.span>
                 </AnimatePresence>
-                <span className="opacity-0 tracking-tighter" aria-hidden="true">
+                <span className="opacity-0 tracking-tighter select-none pointer-events-none" aria-hidden="true">
                   {t.hero.spacer}
                 </span>
               </span>
             </h1>
 
             <motion.p
-              className="mt-2 min-w-0 self-center text-[clamp(2rem,11vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:self-start"
+              className="mt-2 min-w-0 self-center text-[clamp(2rem,7.5vw,5.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:self-start"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
