@@ -137,7 +137,7 @@ export default function Projects() {
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-pink group-hover:[text-shadow:-1px_0_var(--accent-pink),1px_0_var(--accent-olive)] sm:text-3xl">
+                      <h3 className="flex flex-wrap items-center gap-3 text-2xl font-medium tracking-[-0.02em] transition-colors duration-200 group-hover:text-accent-pink sm:text-3xl">
                         {isPlaceholder ? (
                           <span>{p.title[lang]}</span>
                         ) : (

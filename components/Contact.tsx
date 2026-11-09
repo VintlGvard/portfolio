@@ -149,7 +149,7 @@ export default function Contact() {
               <div className="my-2">
                 <a
                   href="mailto:me@vintlgvard.com"
-                  className="font-mono text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent-pink group-hover:[text-shadow:-1px_0_var(--accent-pink),1px_0_var(--accent-olive)] sm:text-2xl focus-visible:outline-2 focus-visible:outline-accent-pink"
+                  className="font-mono text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent-pink sm:text-2xl focus-visible:outline-2 focus-visible:outline-accent-pink"
                 >
                   me@vintlgvard.com
                 </a>
@@ -210,7 +210,7 @@ export default function Contact() {
                   href="https://t.me/VintlGvard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent-pink group-hover:[text-shadow:-1px_0_var(--accent-pink),1px_0_var(--accent-olive)] sm:text-2xl focus-visible:outline-2 focus-visible:outline-accent-pink"
+                  className="font-mono text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent-pink sm:text-2xl focus-visible:outline-2 focus-visible:outline-accent-pink"
                 >
                   @VintlGvard
                 </a>
