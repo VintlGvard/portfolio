@@ -1,9 +1,19 @@
 import type { ReactNode } from 'react';
 
 export const GLOBAL_ERROR_STYLES = `
-  @keyframes scan {
-    0% { transform: translateY(-10px); }
-    100% { transform: translateY(800px); }
+  :root {
+    --background: #0a0f0a;
+    --foreground: #f0ebe3;
+    --accent-pink: #ff2d6f;
+    --accent-olive: #4e824e;
+    --muted: #8b9b8b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: system-ui, -apple-system, sans-serif;
   }
   @keyframes scanline {
     0% { top: 0%; opacity: 0; }
@@ -11,22 +21,16 @@ export const GLOBAL_ERROR_STYLES = `
     90% { opacity: 1; }
     100% { top: 100%; opacity: 0; }
   }
-  @keyframes drift {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(30px, -20px) scale(1.05); }
-    100% { transform: translate(-20px, 10px) scale(0.95); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-8px) rotate(0.5deg); }
-    66% { transform: translateY(4px) rotate(-0.3deg); }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
 `;
+
+const COLORS = {
+  background: 'var(--background)',
+  foreground: 'var(--foreground)',
+  accent: 'var(--accent-pink)',
+  muted: 'var(--muted)',
+  border: 'rgba(240,235,227,0.1)',
+  cardBg: 'rgba(240,235,227,0.02)',
+};
 
 interface GlobalErrorShellProps {
   code: '404' | '500';
@@ -50,7 +54,7 @@ export default function GlobalErrorShell({
       style={{
         position: 'relative',
         display: 'flex',
-        minHeight: '100vh',
+        minHeight: '100dvh',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
@@ -58,43 +62,6 @@ export default function GlobalErrorShell({
         padding: '16px',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          overflow: 'hidden',
-          pointerEvents: 'none',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            right: '-10%',
-            top: '10%',
-            height: 500,
-            width: 500,
-            borderRadius: '50%',
-            background: 'rgba(255,45,111,0.05)',
-            filter: 'blur(150px)',
-            animation: 'drift 12s ease-in-out infinite alternate',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '-5%',
-            left: '-5%',
-            height: 400,
-            width: 400,
-            borderRadius: '50%',
-            background: 'rgba(45,74,45,0.08)',
-            filter: 'blur(120px)',
-            animation: 'drift 12s ease-in-out infinite alternate',
-            animationDelay: '-4s',
-          }}
-        />
-      </div>
-
       <div
         style={{
           position: 'absolute',
@@ -119,53 +86,38 @@ export default function GlobalErrorShell({
           width: '100%',
         }}
       >
-        <div
-          style={{
-            marginBottom: 16,
-            fontFamily: 'monospace',
-            fontSize: 10,
-            textTransform: 'uppercase',
-            letterSpacing: '0.4em',
-            color: 'rgba(255,45,111,0.5)',
-          }}
-        >
-          Error_Code: {code}
-        </div>
-
         <h1
           style={{
             marginBottom: 8,
-            fontSize: '25vw',
-            fontWeight: 700,
-            lineHeight: 1,
-            letterSpacing: '-0.04em',
-            color: 'rgba(240,235,227,0.06)',
-            textTransform: 'uppercase',
-          }}
-        >
-          {code}
-        </h1>
-
-        <h2
-          style={{
-            marginBottom: 8,
-            fontSize: 20,
+            fontSize: 24,
             fontWeight: 700,
             letterSpacing: '-0.02em',
-            color: '#f0ebe3',
+            color: COLORS.foreground,
             textTransform: 'uppercase',
           }}
         >
           {title}
-        </h2>
+        </h1>
+
+        <div
+          style={{
+            marginBottom: 16,
+            fontFamily: 'monospace',
+            fontSize: 12,
+            color: COLORS.accent,
+          }}
+        >
+          [{code}]
+        </div>
+
         <p
           style={{
             marginBottom: 32,
             maxWidth: 320,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: 300,
             lineHeight: 1.6,
-            color: '#6b7b6b',
+            color: COLORS.muted,
           }}
         >
           {description}
@@ -176,19 +128,19 @@ export default function GlobalErrorShell({
             marginBottom: 32,
             width: '100%',
             maxWidth: 320,
-            border: '2px solid rgba(240,235,227,0.05)',
-            background: 'rgba(240,235,227,0.02)',
+            border: `2px solid ${COLORS.border}`,
+            background: COLORS.cardBg,
             padding: 16,
             fontFamily: 'monospace',
             textAlign: 'left',
-            fontSize: 11,
+            fontSize: 12,
             borderRadius: 0,
           }}
         >
-          <div style={{ color: 'rgba(107,123,107,0.5)', lineHeight: 1.6 }}>
+          <div style={{ color: COLORS.muted, lineHeight: 1.6 }}>
             {terminal}
             {digest && (
-              <p style={{ color: 'rgba(107,123,107,0.3)' }}>
+              <p style={{ opacity: 0.6 }}>
                 digest: {digest}
               </p>
             )}
