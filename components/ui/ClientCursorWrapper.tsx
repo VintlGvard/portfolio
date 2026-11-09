@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 
 const CustomCursor = dynamic(() => import('@/components/ui/CustomCursor'), {
@@ -7,5 +8,9 @@ const CustomCursor = dynamic(() => import('@/components/ui/CustomCursor'), {
 });
 
 export default function ClientCursorWrapper() {
-  return <CustomCursor />;
+  return (
+    <Suspense fallback={null}>
+      <CustomCursor />
+    </Suspense>
+  );
 }

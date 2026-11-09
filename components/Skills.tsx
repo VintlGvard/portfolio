@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import SectionContainer from '@/components/ui/SectionContainer';
@@ -124,7 +124,9 @@ export default function Skills() {
                 <SkillFallbackGrid />
               ) : (
                 <TechCloudErrorBoundary>
-                  <TechCloud />
+                  <Suspense fallback={<SkillFallbackGrid />}>
+                    <TechCloud />
+                  </Suspense>
                 </TechCloudErrorBoundary>
               )}
             </div>

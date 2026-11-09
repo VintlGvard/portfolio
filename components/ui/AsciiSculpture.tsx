@@ -470,9 +470,9 @@ export default function AsciiSculpture() {
               key={s.key}
               type="button"
               onClick={() => setShape(s.key)}
-              className={`cursor-pointer px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent-pink active:opacity-80 disabled:opacity-50 ${
+              className={`cursor-pointer px-2.5 py-1 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 disabled:opacity-50 ${
                 shape === s.key
-                  ? 'border border-accent-pink bg-accent-pink text-paper'
+                  ? 'border border-accent-pink bg-accent-pink text-paper shadow-[0_0_12px_rgba(255,45,111,0.3)]'
                   : 'border border-foreground/15 bg-paper-2 text-muted hover:border-accent-pink/60 hover:text-foreground'
               }`}
               aria-label={`Switch shape to ${s.label}`}

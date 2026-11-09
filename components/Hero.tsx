@@ -31,8 +31,28 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-dvh flex-col overflow-hidden p-4 pt-[10dvh] text-foreground sm:p-6 sm:pt-[12dvh]"
     >
+      {/* Background Watermark 00 */}
+      <div
+        className="pointer-events-none absolute right-[4%] top-[8%] select-none"
+        aria-hidden="true"
+      >
+        <motion.span
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease }}
+          className="block font-mono text-[22vw] font-bold leading-none text-foreground/[0.015]"
+        >
+          00
+        </motion.span>
+      </div>
+
       {/* Top telemetry status line */}
-      <div className="mx-auto mb-6 flex w-full max-w-[1600px] flex-wrap items-center justify-between border-b border-foreground/10 pb-3 text-[11px] text-muted sm:text-xs">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease }}
+        className="mx-auto mb-6 flex w-full max-w-[1600px] flex-wrap items-center justify-between border-b border-foreground/10 pb-3 text-[11px] text-muted sm:text-xs"
+      >
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 bg-accent-olive motion-safe:animate-pulse" />
           <span className="font-semibold text-foreground">System: <span className="text-accent-olive">Online</span></span>
@@ -45,7 +65,7 @@ export default function Hero() {
         <div className="font-mono text-accent-olive">
           <ScrambleText text="[0x7F_READY]" />
         </div>
-      </div>
+      </motion.div>
 
       <motion.div
         className="relative z-10 mx-auto w-full max-w-[1600px]"
@@ -58,7 +78,7 @@ export default function Hero() {
           <div className="flex min-w-0 flex-col items-center sm:items-start lg:col-span-7">
             <motion.div
               className="mb-3 text-center font-mono text-xs text-accent-pink sm:text-left"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration, ease }}
             >
@@ -68,17 +88,28 @@ export default function Hero() {
             <h1 className="max-w-full text-center text-[clamp(2rem,11vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:text-left">
               <motion.span
                 className="mr-[0.3em] inline-block"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration,
                   ease,
-                  delay: prefersReducedMotion ? 0 : 0.08,
+                  delay: prefersReducedMotion ? 0 : 0.06,
                 }}
               >
                 {t.hero.i}
               </motion.span>
-              <span className="text-muted not-italic">{t.hero.build}</span>{' '}
+              <motion.span
+                className="text-muted not-italic inline-block"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration,
+                  ease,
+                  delay: prefersReducedMotion ? 0 : 0.12,
+                }}
+              >
+                {t.hero.build}
+              </motion.span>{' '}
               <br />
               <span className="relative flex h-[1.3em] w-full max-w-full items-center justify-center overflow-hidden text-foreground not-italic sm:justify-start">
                 <span className="sr-only" aria-live="polite" aria-atomic="true">
@@ -91,7 +122,7 @@ export default function Hero() {
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1, y: 0, rotate: 0, filter: 'blur(0px)' }
-                        : { y: 40, opacity: 0, rotate: 3, filter: 'blur(8px)' }
+                        : { y: 44, opacity: 0, rotate: 2, filter: 'blur(6px)' }
                     }
                     animate={{
                       y: 0,
@@ -102,12 +133,12 @@ export default function Hero() {
                     exit={
                       prefersReducedMotion
                         ? { opacity: 1, y: 0, rotate: 0, filter: 'blur(0px)' }
-                        : { y: -40, opacity: 0, rotate: -3, filter: 'blur(8px)' }
+                        : { y: -44, opacity: 0, rotate: -2, filter: 'blur(6px)' }
                     }
-                    transition={{ duration, ease }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease }}
                     className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0"
                   >
-                    <span className="text-accent-pink">
+                    <span className="text-accent-pink drop-shadow-[0_0_20px_rgba(255,45,111,0.35)]">
                       {current}
                     </span>
                   </motion.span>
@@ -120,21 +151,21 @@ export default function Hero() {
 
             <motion.p
               className="mt-2 min-w-0 self-center text-[clamp(2rem,11vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.04em] uppercase sm:self-start"
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
                 ease,
-                delay: prefersReducedMotion ? 0 : 0.16,
+                delay: prefersReducedMotion ? 0 : 0.18,
               }}
             >
-              {t.hero.from} <span className="text-accent-pink">{t.hero.scratch}</span>
+              {t.hero.from} <span className="text-accent-pink drop-shadow-[0_0_20px_rgba(255,45,111,0.35)]">{t.hero.scratch}</span>
             </motion.p>
 
             <motion.div
-              className="mt-8 max-w-xl min-w-0 text-center sm:border-l-2 sm:border-accent-pink/30 sm:pl-6 sm:text-left"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              className="mt-8 max-w-xl min-w-0 text-center transition-colors duration-300 sm:border-l-2 sm:border-accent-pink/30 sm:pl-6 sm:text-left hover:border-accent-pink"
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.6,
                 ease,
@@ -151,26 +182,39 @@ export default function Hero() {
                 className="mt-6 flex flex-wrap items-center justify-center gap-3.5 sm:justify-start"
                 aria-label={t.hero.sectionsNavAria}
               >
-                <a
+                <motion.a
                   href="#projects"
-                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-pink bg-accent-pink/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-colors hover:border-accent-pink hover:bg-accent-pink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:opacity-80"
+                  whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-pink bg-accent-pink/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-all duration-200 hover:border-accent-pink hover:bg-accent-pink hover:text-paper hover:shadow-[0_0_25px_rgba(255,45,111,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:opacity-80"
                 >
                   <ScrambleText text={t.hero.projectsCta} />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                   href="#contact"
-                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-olive bg-accent-olive/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-olive transition-colors hover:border-accent-olive hover:bg-accent-olive hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-olive active:scale-95 motion-safe:transition-transform active:opacity-80"
+                  whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-olive bg-accent-olive/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-olive transition-all duration-200 hover:border-accent-olive hover:bg-accent-olive hover:text-paper hover:shadow-[0_0_25px_rgba(78,130,78,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-olive active:opacity-80"
                 >
                   <ScrambleText text={t.hero.contactCta} />
-                </a>
+                </motion.a>
               </nav>
             </motion.div>
           </div>
 
           {/* Right column: Powerful Interactive ASCII Wireframe Viewport */}
-          <div className="flex flex-col justify-center lg:col-span-5">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.7,
+              ease,
+              delay: prefersReducedMotion ? 0 : 0.2,
+            }}
+            className="flex flex-col justify-center lg:col-span-5"
+          >
             <AsciiSculpture />
-          </div>
+          </motion.div>
         </div>
       </motion.div>
 
