@@ -86,32 +86,6 @@ export default function Projects() {
                   !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50 hover:shadow-[0_0_24px_rgba(255,45,111,0.06)]' : ''
                 }`}
               >
-                {/* Corner crosshairs on hover */}
-                <span
-                  className="pointer-events-none absolute top-0 left-0 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-                <span
-                  className="pointer-events-none absolute top-0 right-0 flex h-3 w-3 translate-x-1/2 -translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-                <span
-                  className="pointer-events-none absolute bottom-0 left-0 flex h-3 w-3 -translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-olive opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-                <span
-                  className="pointer-events-none absolute bottom-0 right-0 flex h-3 w-3 translate-x-1/2 translate-y-1/2 items-center justify-center select-none font-mono text-[10px] leading-none text-accent-pink opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-
                 {/* Subtle cyber background fill on hover */}
                 <div
                   className="pointer-events-none absolute inset-0 z-0 bg-accent-pink/[0.02] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
