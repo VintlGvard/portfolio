@@ -33,11 +33,6 @@ export default function Loading() {
           role="progressbar"
           aria-label={t.loading.text}
         >
-          {/* Inner Dashed Rotating Square */}
-          <div
-            className="absolute inset-1.5 border border-dashed border-accent-olive/40 motion-safe:animate-[spin_6s_linear_infinite]"
-            aria-hidden="true"
-          />
           {/* Central ASCII Glyph */}
           <span
             className="relative z-10 font-mono text-2xl text-accent-pink drop-shadow-glow-pink-sm"
