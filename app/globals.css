@@ -1,7 +1,7 @@
-/* Hallmark · shape: kept · genre: atmospheric · theme: brand · redesign: restyle
+/* Hallmark · shape: kept · genre: atmospheric · theme: brand · redesign: polish
  * paper: #0a0f0a · accent: #ff2d6f · display: Space Grotesk · body: Space Grotesk · hero: kept · nav: kept · footer: kept · signature: kept
  * axes: dark/grotesk-sans/chromatic-pink · posture: Banner · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V4 · weakest: R, removed blurred orbs and decorative floating crosses */
+/* Hallmark · waive 29 · neon glow shadows · atmospheric cyberpunk terminal interface */
 @import 'tailwindcss';
 @import './tokens.css';
 @import './base.css' layer(base);
@@ -22,6 +22,30 @@
   --animate-drift: drift 12s ease-in-out infinite alternate;
   --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
   --animate-data-flow: data-flow 3.5s linear infinite;
+  --shadow-glow-pink: var(--shadow-glow-pink);
+  --shadow-glow-pink-md: var(--shadow-glow-pink-md);
+  --shadow-glow-pink-lg: var(--shadow-glow-pink-lg);
+  --shadow-glow-pink-sm: var(--shadow-glow-pink-sm);
+  --shadow-glow-pink-nav: var(--shadow-glow-pink-nav);
+  --shadow-glow-line: var(--shadow-glow-line);
+  --shadow-glow-olive: var(--shadow-glow-olive);
+  --shadow-glow-olive-lg: var(--shadow-glow-olive-lg);
+  --drop-shadow-glow-pink: var(--drop-shadow-glow-pink);
+  --drop-shadow-glow-pink-sm: var(--drop-shadow-glow-pink-sm);
+}
+
+@utility bg-radial-glow {
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, var(--color-glow-pink), transparent);
+}
+
+@utility bg-radial-glow-card {
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, var(--color-glow-pink), transparent);
+}
+
+@utility bg-cyber-grid-card {
+  background-image:
+    linear-gradient(to right, var(--color-grid-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-subtle) 1px, transparent 1px);
 }
 
 a:active,

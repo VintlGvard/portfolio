@@ -104,7 +104,7 @@ export default function Skills() {
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={fadeUp}
-            className="group relative flex min-h-[250px] items-center justify-center overflow-hidden border-2 border-foreground/15 bg-paper-2 transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_30px_rgba(255,45,111,0.08)] sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px]"
+            className="group relative flex min-h-[250px] items-center justify-center overflow-hidden border-2 border-foreground/15 bg-paper-2 transition-[border-color,box-shadow] duration-300 hover:border-accent-pink/40 hover:shadow-glow-pink sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px]"
           >
             {/* Scanning line */}
             <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden [container-type:size]" aria-hidden="true">

@@ -41,7 +41,7 @@ export default function Loading() {
     <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 text-foreground sm:px-6">
       {/* Background Cyber Glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(255,45,111,0.06),rgba(255,255,255,0))]"
+        className="pointer-events-none absolute inset-0 bg-radial-glow"
         aria-hidden="true"
       />
 
@@ -84,11 +84,11 @@ export default function Loading() {
         <div className="my-4 flex flex-col items-center justify-center py-2 text-center">
           <div className="relative mb-3 flex h-16 w-16 items-center justify-center border border-accent-pink/30 bg-accent-pink/[0.04]">
             <div className="absolute inset-1 border border-accent-olive/30 border-dashed motion-safe:animate-[spin_6s_linear_infinite]" />
-            <span className="font-mono text-2xl text-accent-pink drop-shadow-[0_0_12px_rgba(255,45,111,0.5)]">
+            <span className="font-mono text-2xl text-accent-pink drop-shadow-glow-pink-sm">
               {SPINNER_FRAMES[frame]}
             </span>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/90">
+          <p className="font-mono text-xs text-foreground/90">
             {t.loading.text}
             <span className="text-accent-pink motion-safe:animate-pulse">_</span>
           </p>
@@ -100,7 +100,7 @@ export default function Loading() {
             <span className="text-accent-olive">SYSTEM_HYDRATION</span>
             <span className="font-bold text-foreground">{progress}%</span>
           </div>
-          <div className="relative overflow-hidden border border-foreground/15 bg-background p-1 text-[11px] tracking-widest text-accent-pink">
+          <div className="relative overflow-hidden border border-foreground/15 bg-background p-1 text-xs tracking-normal text-accent-pink">
             <div className="truncate">{progressBar}</div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-accent-pink/20 to-transparent motion-safe:animate-scan" />
           </div>

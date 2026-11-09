@@ -184,7 +184,7 @@ export default function Info() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative mt-12 border-2 border-foreground/10 bg-paper-2 p-6 font-mono transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_24px_rgba(255,45,111,0.08)] sm:mt-16 sm:p-8"
+          className="relative mt-12 border-2 border-foreground/10 bg-paper-2 p-6 font-mono transition-[border-color,box-shadow] duration-300 hover:border-accent-pink/40 hover:shadow-glow-pink sm:mt-16 sm:p-8"
         >
           <div className="pointer-events-none absolute -top-[2px] -left-[2px] h-2.5 w-2.5 border-t-2 border-l-2 border-accent-pink" aria-hidden="true" />
           <div className="pointer-events-none absolute -top-[2px] -right-[2px] h-2.5 w-2.5 border-t-2 border-r-2 border-accent-olive" aria-hidden="true" />

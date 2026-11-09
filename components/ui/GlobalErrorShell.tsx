@@ -8,6 +8,14 @@ export const GLOBAL_ERROR_STYLES = `
     --accent-pink: #ff2d6f;
     --accent-olive: #4e824e;
     --muted: #8b9b8b;
+    --rule: rgba(240, 235, 227, 0.1);
+    --rule-strong: rgba(240, 235, 227, 0.15);
+    --watermark: rgba(240, 235, 227, 0.018);
+    --laser: rgba(255, 45, 111, 0.5);
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --text-dim: rgba(240, 235, 227, 0.8);
+    --text-dimmer: rgba(240, 235, 227, 0.2);
+    --rule-subtle: rgba(240, 235, 227, 0.06);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -22,8 +30,8 @@ export const GLOBAL_ERROR_STYLES = `
   }
   .cyber-grid {
     background-image: 
-      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 80px 80px;
   }
 `;
@@ -57,8 +65,8 @@ export default function GlobalErrorShell({
         justifyContent: 'center',
         overflow: 'hidden',
         padding: '24px',
-        backgroundColor: '#0a0f0a',
-        color: '#f0ebe3',
+        backgroundColor: 'var(--background)',
+        color: 'var(--foreground)',
       }}
     >
       {/* Background Watermark Code */}
@@ -69,7 +77,7 @@ export default function GlobalErrorShell({
           pointerEvents: 'none',
           fontSize: '24vw',
           fontWeight: 900,
-          color: 'rgba(240, 235, 227, 0.018)',
+          color: 'var(--watermark)',
           fontFamily: 'monospace',
           lineHeight: 1,
         }}
@@ -86,7 +94,7 @@ export default function GlobalErrorShell({
           top: 0,
           height: 2,
           width: '100%',
-          background: 'linear-gradient(to right, transparent, rgba(255,45,111,0.5), transparent)',
+          background: 'linear-gradient(to right, transparent, var(--laser), transparent)',
           pointerEvents: 'none',
           animation: 'scanline 8s linear infinite',
         }}
@@ -100,17 +108,17 @@ export default function GlobalErrorShell({
           zIndex: 10,
           width: '100%',
           maxWidth: 520,
-          border: '2px solid rgba(240, 235, 227, 0.15)',
-          background: '#101610',
+          border: '2px solid var(--rule-strong)',
+          background: 'var(--paper-2)',
           padding: 32,
           fontFamily: 'monospace',
         }}
       >
         {/* Tactical Corner Brackets */}
-        <div style={{ position: 'absolute', top: -2, left: -2, width: 14, height: 14, borderTop: '2px solid #ff2d6f', borderLeft: '2px solid #ff2d6f' }} />
-        <div style={{ position: 'absolute', top: -2, right: -2, width: 14, height: 14, borderTop: '2px solid #4e824e', borderRight: '2px solid #4e824e' }} />
-        <div style={{ position: 'absolute', bottom: -2, left: -2, width: 14, height: 14, borderBottom: '2px solid #4e824e', borderLeft: '2px solid #4e824e' }} />
-        <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderBottom: '2px solid #ff2d6f', borderRight: '2px solid #ff2d6f' }} />
+        <div style={{ position: 'absolute', top: -2, left: -2, width: 14, height: 14, borderTop: '2px solid var(--accent-pink)', borderLeft: '2px solid var(--accent-pink)' }} />
+        <div style={{ position: 'absolute', top: -2, right: -2, width: 14, height: 14, borderTop: '2px solid var(--accent-olive)', borderRight: '2px solid var(--accent-olive)' }} />
+        <div style={{ position: 'absolute', bottom: -2, left: -2, width: 14, height: 14, borderBottom: '2px solid var(--accent-olive)', borderLeft: '2px solid var(--accent-olive)' }} />
+        <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderBottom: '2px solid var(--accent-pink)', borderRight: '2px solid var(--accent-pink)' }} />
 
         {/* HUD Header Bar */}
         <div
@@ -118,25 +126,25 @@ export default function GlobalErrorShell({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderBottom: '1px solid rgba(240, 235, 227, 0.1)',
+            borderBottom: '1px solid var(--rule)',
             paddingBottom: 12,
             marginBottom: 20,
             fontSize: 11,
-            color: '#8b9b8b',
+            color: 'var(--muted)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ display: 'inline-block', width: 6, height: 6, background: '#ff2d6f' }} />
-            <span style={{ fontWeight: 600, color: '#f0ebe3' }}>CRITICAL_FAULT</span>
-            <span style={{ color: 'rgba(240, 235, 227, 0.2)' }}>|</span>
-            <span style={{ color: '#ff2d6f' }}>[0x{code}_PANIC]</span>
+            <span style={{ display: 'inline-block', width: 6, height: 6, background: 'var(--accent-pink)' }} />
+            <span style={{ fontWeight: 600, color: 'var(--foreground)' }}>CRITICAL_FAULT</span>
+            <span style={{ color: 'var(--text-dimmer)' }}>|</span>
+            <span style={{ color: 'var(--accent-pink)' }}>[0x{code}_PANIC]</span>
           </div>
-          <span style={{ color: '#4e824e' }}>[EMERGENCY_SHELL]</span>
+          <span style={{ color: 'var(--accent-olive)' }}>[EMERGENCY_SHELL]</span>
         </div>
 
         {/* Title & Description */}
         <div style={{ textAlign: 'left', marginBottom: 20 }}>
-          <div style={{ fontSize: 12, color: '#ff2d6f', marginBottom: 8 }}>
+          <div style={{ fontSize: 12, color: 'var(--accent-pink)', marginBottom: 8 }}>
             STATUS_CODE: <span style={{ fontWeight: 'bold' }}>{code}</span>
           </div>
           <h1
@@ -144,7 +152,7 @@ export default function GlobalErrorShell({
               fontSize: 22,
               fontWeight: 700,
               textTransform: 'uppercase',
-              color: '#f0ebe3',
+              color: 'var(--foreground)',
               marginBottom: 12,
               fontFamily: 'system-ui, sans-serif',
             }}
@@ -156,7 +164,7 @@ export default function GlobalErrorShell({
               fontSize: 14,
               fontWeight: 300,
               lineHeight: 1.6,
-              color: '#8b9b8b',
+              color: 'var(--muted)',
               fontFamily: 'system-ui, sans-serif',
             }}
           >
@@ -167,12 +175,12 @@ export default function GlobalErrorShell({
         {/* Terminal Box */}
         <div
           style={{
-            border: '1px solid rgba(240, 235, 227, 0.15)',
-            background: '#0a0f0a',
+            border: '1px solid var(--rule-strong)',
+            background: 'var(--background)',
             padding: 16,
             fontSize: 12,
             lineHeight: 1.6,
-            color: 'rgba(240, 235, 227, 0.8)',
+            color: 'var(--text-dim)',
             marginBottom: 24,
             textAlign: 'left',
           }}
@@ -181,11 +189,11 @@ export default function GlobalErrorShell({
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              borderBottom: '1px solid rgba(240, 235, 227, 0.1)',
+              borderBottom: '1px solid var(--rule)',
               paddingBottom: 8,
               marginBottom: 10,
               fontSize: 10,
-              color: '#8b9b8b',
+              color: 'var(--muted)',
             }}
           >
             <span>tty0 // core_dump</span>
@@ -193,8 +201,8 @@ export default function GlobalErrorShell({
           </div>
           {terminal}
           {digest && (
-            <div style={{ marginTop: 8, paddingTop: 6, borderTop: '1px solid rgba(240,235,227,0.06)', fontSize: 10, color: '#8b9b8b' }}>
-              digest: <code style={{ color: '#4e824e' }}>{digest}</code>
+            <div style={{ marginTop: 8, paddingTop: 6, borderTop: '1px solid var(--rule-subtle)', fontSize: 10, color: 'var(--muted)' }}>
+              digest: <code style={{ color: 'var(--accent-olive)' }}>{digest}</code>
             </div>
           )}
         </div>

@@ -25,7 +25,7 @@ export default function SectionHeader({
     >
       <div className="flex items-center gap-1.5 font-mono text-xs text-accent-pink sm:text-sm">
         <span className="text-muted/40">{'//'}</span>
-        <span className="border border-accent-pink/30 bg-accent-pink/[0.05] px-1.5 py-0.5 shadow-[0_0_10px_rgba(255,45,111,0.15)]">
+        <span className="border border-accent-pink/30 bg-accent-pink/[0.05] px-1.5 py-0.5 shadow-glow-pink-sm">
           {index}
         </span>
       </div>

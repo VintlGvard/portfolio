@@ -57,7 +57,7 @@ export default function Navbar() {
         initial={prefersReducedMotion ? false : { y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/15 bg-background/90 backdrop-blur-md p-1 transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_24px_rgba(255,45,111,0.12)] sm:gap-0 sm:p-1"
+        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/15 bg-background/90 backdrop-blur-md p-1 transition-[border-color,box-shadow] duration-300 hover:border-accent-pink/40 hover:shadow-glow-pink-md sm:gap-0 sm:p-1"
         style={{ borderRadius: '0' }}
       >
         <div className="absolute inset-x-0 -top-[2px] h-[2px] bg-gradient-to-r from-transparent via-accent-pink/50 to-transparent motion-safe:animate-pulse" />
@@ -85,14 +85,14 @@ export default function Navbar() {
               {isActive && (
                 <motion.div
                   layoutId="nav-active-indicator"
-                  className="absolute inset-0.5 z-0 border border-accent-pink/40 bg-accent-pink/[0.12] shadow-[0_0_12px_rgba(255,45,111,0.18)]"
+                  className="absolute inset-0.5 z-0 border border-accent-pink/40 bg-accent-pink/[0.12] shadow-glow-pink-nav"
                   transition={
                     prefersReducedMotion
                       ? { duration: 0 }
                       : { type: 'spring', stiffness: 240, damping: 26, mass: 0.9 }
                   }
                 >
-                  <div className="absolute inset-x-2 bottom-0 h-[2px] bg-accent-pink shadow-[0_0_6px_#ff2d6f]" />
+                  <div className="absolute inset-x-2 bottom-0 h-[2px] bg-accent-pink shadow-glow-line" />
                 </motion.div>
               )}
 

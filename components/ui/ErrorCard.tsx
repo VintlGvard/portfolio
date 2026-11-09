@@ -27,11 +27,11 @@ export default function ErrorCard({
     <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-12 text-foreground sm:px-6 md:py-16">
       {/* Background Cyber Grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:80px_80px]"
+        className="pointer-events-none absolute inset-0 bg-cyber-grid-card bg-[size:80px_80px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_40%,rgba(255,45,111,0.08),rgba(255,255,255,0))]"
+        className="pointer-events-none absolute inset-0 bg-radial-glow-card"
         aria-hidden="true"
       />
 

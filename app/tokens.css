@@ -28,6 +28,15 @@
   --color-focus: #ff2d6f;
   --color-accent-pink: #ff2d6f;
   --color-accent-olive: #4e824e;
+  --color-glow-pink: rgba(255, 45, 111, 0.08);
+  --color-glow-pink-md: rgba(255, 45, 111, 0.12);
+  --color-glow-pink-lg: rgba(255, 45, 111, 0.35);
+  --color-glow-pink-sm: rgba(255, 45, 111, 0.15);
+  --color-glow-pink-nav: rgba(255, 45, 111, 0.18);
+  --color-glow-pink-drop: rgba(255, 45, 111, 0.5);
+  --color-glow-olive: rgba(78, 130, 78, 0.1);
+  --color-glow-olive-lg: rgba(78, 130, 78, 0.35);
+  --color-grid-subtle: rgba(255, 255, 255, 0.03);
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -40,6 +49,16 @@
   --shadow-card: none;
   --shadow-accent-glow: none;
   --shadow-accent-sm: none;
+  --shadow-glow-pink: 0 0 24px var(--color-glow-pink);
+  --shadow-glow-pink-md: 0 0 24px var(--color-glow-pink-md);
+  --shadow-glow-pink-lg: 0 0 25px var(--color-glow-pink-lg);
+  --shadow-glow-pink-sm: 0 0 10px var(--color-glow-pink-sm);
+  --shadow-glow-pink-nav: 0 0 12px var(--color-glow-pink-nav);
+  --shadow-glow-line: 0 0 6px var(--color-accent-pink);
+  --shadow-glow-olive: 0 0 24px var(--color-glow-olive);
+  --shadow-glow-olive-lg: 0 0 25px var(--color-glow-olive-lg);
+  --drop-shadow-glow-pink: 0 0 20px var(--color-glow-pink-lg);
+  --drop-shadow-glow-pink-sm: 0 0 12px var(--color-glow-pink-drop);
   --tracking-display: -0.02em;
 }
 :root {

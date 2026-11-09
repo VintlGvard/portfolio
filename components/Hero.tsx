@@ -138,7 +138,7 @@ export default function Hero() {
                     transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease }}
                     className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap sm:left-0 sm:translate-x-0"
                   >
-                    <span className="text-accent-pink drop-shadow-[0_0_20px_rgba(255,45,111,0.35)]">
+                    <span className="text-accent-pink drop-shadow-glow-pink">
                       {current}
                     </span>
                   </motion.span>
@@ -159,7 +159,7 @@ export default function Hero() {
                 delay: prefersReducedMotion ? 0 : 0.18,
               }}
             >
-              {t.hero.from} <span className="text-accent-pink drop-shadow-[0_0_20px_rgba(255,45,111,0.35)]">{t.hero.scratch}</span>
+              {t.hero.from} <span className="text-accent-pink drop-shadow-glow-pink">{t.hero.scratch}</span>
             </motion.p>
 
             <motion.div
@@ -186,7 +186,7 @@ export default function Hero() {
                   href="#projects"
                   whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-pink bg-accent-pink/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-all duration-200 hover:border-accent-pink hover:bg-accent-pink hover:text-paper hover:shadow-[0_0_25px_rgba(255,45,111,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:opacity-80"
+                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-pink bg-accent-pink/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-pink transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-accent-pink hover:bg-accent-pink hover:text-paper hover:shadow-glow-pink-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink active:opacity-80"
                 >
                   <ScrambleText text={t.hero.projectsCta} />
                 </motion.a>
@@ -194,7 +194,7 @@ export default function Hero() {
                   href="#contact"
                   whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-olive bg-accent-olive/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-olive transition-all duration-200 hover:border-accent-olive hover:bg-accent-olive hover:text-paper hover:shadow-[0_0_25px_rgba(78,130,78,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-olive active:opacity-80"
+                  className="group inline-flex items-center justify-center whitespace-nowrap border border-accent-olive bg-accent-olive/10 px-5 py-2.5 font-mono text-xs font-semibold text-accent-olive transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-accent-olive hover:bg-accent-olive hover:text-paper hover:shadow-glow-olive-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-olive active:opacity-80"
                 >
                   <ScrambleText text={t.hero.contactCta} />
                 </motion.a>

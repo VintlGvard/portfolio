@@ -82,8 +82,8 @@ export default function Projects() {
               <motion.div
                 key={p.id}
                 variants={itemVariants}
-                className={`group relative border-b-2 border-foreground/15 py-8 transition-all duration-200 motion-safe:hover:translate-x-2 md:py-10 ${
-                  !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50 hover:shadow-[0_0_24px_rgba(255,45,111,0.06)]' : ''
+                className={`group relative border-b-2 border-foreground/15 py-8 transition-[border-color,box-shadow,transform] duration-200 motion-safe:hover:translate-x-2 md:py-10 ${
+                  !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50 hover:shadow-glow-pink' : ''
                 }`}
               >
                 {/* Subtle cyber background fill on hover */}
