@@ -84,9 +84,15 @@ export default function Contact() {
         className="pointer-events-none absolute right-[3%] bottom-[5%] select-none"
         aria-hidden="true"
       >
-        <span className="font-mono text-[20vw] font-bold leading-none text-foreground/[0.012]">
+        <motion.span
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="block font-mono text-[20vw] font-bold leading-none text-foreground/[0.012]"
+        >
           04
-        </span>
+        </motion.span>
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl">
@@ -130,7 +136,7 @@ export default function Contact() {
           {/* Card 01: Primary Inbox (SMTP) */}
           <motion.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-pink motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
+            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-all duration-300 hover:border-accent-pink hover:shadow-[0_0_24px_rgba(255,45,111,0.08)] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
@@ -181,7 +187,7 @@ export default function Contact() {
           {/* Card 02: Telegram (Fast Messenger) */}
           <motion.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-pink motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
+            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-all duration-300 hover:border-accent-pink hover:shadow-[0_0_24px_rgba(255,45,111,0.08)] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
@@ -232,7 +238,7 @@ export default function Contact() {
           {/* Card 03: GitHub (Public Repos) */}
           <motion.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-olive motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
+            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-all duration-300 hover:border-accent-olive hover:shadow-[0_0_24px_rgba(78,130,78,0.1)] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">
@@ -280,7 +286,7 @@ export default function Contact() {
           {/* Card 04: GitLab (Mirror & Infra) */}
           <motion.div
             variants={cardVariants}
-            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-colors duration-200 hover:border-accent-olive motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:-translate-y-1.5 sm:p-6"
+            className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-all duration-300 hover:border-accent-olive hover:shadow-[0_0_24px_rgba(78,130,78,0.1)] motion-safe:hover:-translate-y-1.5 sm:p-6"
           >
             <div>
               <div className="mb-3 flex items-center justify-between text-xs text-muted/60">

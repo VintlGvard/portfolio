@@ -38,9 +38,15 @@ export default function Projects() {
         className="pointer-events-none absolute right-[4%] top-[5%] select-none"
         aria-hidden="true"
       >
-        <span className="font-mono text-[21vw] font-bold leading-none text-foreground/[0.012]">
+        <motion.span
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="block font-mono text-[21vw] font-bold leading-none text-foreground/[0.012]"
+        >
           02
-        </span>
+        </motion.span>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -76,8 +82,8 @@ export default function Projects() {
               <motion.div
                 key={p.id}
                 variants={itemVariants}
-                className={`group relative border-b-2 border-foreground/15 py-8 transition-colors duration-200 motion-safe:transition-[transform,border-color,background-color] motion-safe:hover:translate-x-2 md:py-10 ${
-                  !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50' : ''
+                className={`group relative border-b-2 border-foreground/15 py-8 transition-all duration-200 motion-safe:hover:translate-x-2 md:py-10 ${
+                  !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50 hover:shadow-[0_0_24px_rgba(255,45,111,0.06)]' : ''
                 }`}
               >
                 {/* Corner crosshairs on hover */}

@@ -68,9 +68,15 @@ export default function Info() {
         className="pointer-events-none absolute left-[3%] bottom-[6%] select-none"
         aria-hidden="true"
       >
-        <span className="font-mono text-[18vw] font-bold leading-none text-foreground/[0.012]">
+        <motion.span
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="block font-mono text-[18vw] font-bold leading-none text-foreground/[0.012]"
+        >
           03
-        </span>
+        </motion.span>
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl">
@@ -178,7 +184,7 @@ export default function Info() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative mt-12 border-2 border-foreground/10 bg-paper-2 p-6 font-mono transition-colors duration-200 hover:border-foreground/30 sm:mt-16 sm:p-8"
+          className="relative mt-12 border-2 border-foreground/10 bg-paper-2 p-6 font-mono transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_24px_rgba(255,45,111,0.08)] sm:mt-16 sm:p-8"
         >
           <div className="pointer-events-none absolute -top-[2px] -left-[2px] h-2.5 w-2.5 border-t-2 border-l-2 border-accent-pink" aria-hidden="true" />
           <div className="pointer-events-none absolute -top-[2px] -right-[2px] h-2.5 w-2.5 border-t-2 border-r-2 border-accent-olive" aria-hidden="true" />

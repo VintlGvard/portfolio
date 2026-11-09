@@ -82,9 +82,15 @@ export default function Skills() {
         className="pointer-events-none absolute left-[2%] top-[10%] select-none"
         aria-hidden="true"
       >
-        <span className="font-mono text-[17vw] font-bold leading-none text-foreground/[0.012]">
+        <motion.span
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="block font-mono text-[17vw] font-bold leading-none text-foreground/[0.012]"
+        >
           01
-        </span>
+        </motion.span>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -98,7 +104,7 @@ export default function Skills() {
             whileInView="visible"
             viewport={{ once: true, margin: '-60px' }}
             variants={fadeUp}
-            className="group relative flex min-h-[250px] items-center justify-center overflow-hidden border-2 border-foreground/15 bg-paper-2 sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px]"
+            className="group relative flex min-h-[250px] items-center justify-center overflow-hidden border-2 border-foreground/15 bg-paper-2 transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_30px_rgba(255,45,111,0.08)] sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px]"
           >
             {/* Scanning line */}
             <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden [container-type:size]" aria-hidden="true">
@@ -162,7 +168,7 @@ export default function Skills() {
                     <motion.div
                       key={item.label}
                       variants={fadeUp}
-                      className="group flex items-start gap-3"
+                      className="group flex items-start gap-3 transition-transform duration-200 motion-safe:hover:translate-x-1.5"
                     >
                       <span className={`${meta.branchColor} font-mono text-xs select-none`}>
                         {branch}
