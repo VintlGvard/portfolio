@@ -25,7 +25,6 @@ export default function ErrorCard({
 
   return (
     <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 py-12 text-foreground sm:px-6 md:py-16">
-      {/* Background Cyber Grid */}
       <div
         className="pointer-events-none absolute inset-0 bg-cyber-grid-card bg-[size:80px_80px]"
         aria-hidden="true"
@@ -35,7 +34,6 @@ export default function ErrorCard({
         aria-hidden="true"
       />
 
-      {/* Background Watermark Code */}
       <div
         className="pointer-events-none absolute select-none"
         aria-hidden="true"
@@ -45,7 +43,6 @@ export default function ErrorCard({
         </span>
       </div>
 
-      {/* Cyber Scan Lasers */}
       <div className="pointer-events-none absolute left-4 top-0 hidden h-full w-[2px] overflow-hidden bg-foreground/5 sm:left-12 sm:block">
         <div
           className="h-24 w-full bg-gradient-to-b from-transparent via-accent-olive to-transparent motion-safe:animate-scan"
@@ -56,20 +53,17 @@ export default function ErrorCard({
         <div className="h-24 w-full bg-gradient-to-b from-transparent via-accent-pink to-transparent motion-safe:animate-scan" />
       </div>
 
-      {/* Main HUD Card */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full max-w-lg border-2 border-foreground/15 bg-paper-2 p-6 font-mono sm:p-8"
       >
-        {/* Tactical Corner Brackets */}
         <div className="pointer-events-none absolute -top-[2px] -left-[2px] h-3.5 w-3.5 border-t-2 border-l-2 border-accent-pink" aria-hidden="true" />
         <div className="pointer-events-none absolute -top-[2px] -right-[2px] h-3.5 w-3.5 border-t-2 border-r-2 border-accent-olive" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-3.5 w-3.5 border-b-2 border-l-2 border-accent-olive" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-3.5 w-3.5 border-b-2 border-r-2 border-accent-pink" aria-hidden="true" />
 
-        {/* HUD Header Bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-foreground/10 pb-3 text-[11px] text-muted">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 bg-accent-pink motion-safe:animate-pulse" />
@@ -82,7 +76,6 @@ export default function ErrorCard({
           </span>
         </div>
 
-        {/* Title & Description */}
         <div className="text-center sm:text-left">
           <div className="mb-2 font-mono text-xs text-accent-pink">
             STATUS_CODE: <span className="font-bold underline">{code}</span>
@@ -95,7 +88,6 @@ export default function ErrorCard({
           </p>
         </div>
 
-        {/* Cyber Terminal Output */}
         <div className="my-6 border border-foreground/15 bg-background/90 p-4 font-mono text-xs shadow-inner">
           <div className="mb-2.5 flex items-center justify-between border-b border-foreground/10 pb-2 text-[10px] text-muted">
             <div className="flex items-center gap-1.5">
@@ -117,7 +109,6 @@ export default function ErrorCard({
           </div>
         </div>
 
-        {/* Action Button */}
         <div className="flex justify-center sm:justify-start">
           {action}
         </div>

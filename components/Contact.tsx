@@ -79,7 +79,6 @@ export default function Contact() {
 
   return (
     <SectionContainer id="contact" className="relative overflow-hidden font-sans">
-      {/* Background Watermark 04 */}
       <div
         className="pointer-events-none absolute right-[3%] bottom-[5%] select-none"
         aria-hidden="true"
@@ -98,7 +97,6 @@ export default function Contact() {
       <div className="relative z-10 mx-auto max-w-5xl">
         <SectionHeader index="04" label={t.contact.header} />
 
-        {/* Section Masthead */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +123,6 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        {/* Tactical 2x2 Comms Switchboard */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -133,7 +130,6 @@ export default function Contact() {
           variants={containerVariants}
           className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
         >
-          {/* Card 01: Primary Inbox (SMTP) */}
           <motion.div
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-pink hover:shadow-glow-pink motion-safe:hover:-translate-y-1.5 sm:p-6"
@@ -184,7 +180,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Card 02: Telegram (Fast Messenger) */}
           <motion.div
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-pink hover:shadow-glow-pink motion-safe:hover:-translate-y-1.5 sm:p-6"
@@ -235,7 +230,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Card 03: GitHub (Public Repos) */}
           <motion.div
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-olive hover:shadow-glow-olive motion-safe:hover:-translate-y-1.5 sm:p-6"
@@ -283,7 +277,6 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Card 04: GitLab (Mirror & Infra) */}
           <motion.div
             variants={cardVariants}
             className="group relative flex flex-col justify-between border-2 border-foreground/15 bg-paper-2 p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-accent-olive hover:shadow-glow-olive motion-safe:hover:-translate-y-1.5 sm:p-6"

@@ -69,7 +69,6 @@ export default function GlobalErrorShell({
         color: 'var(--foreground)',
       }}
     >
-      {/* Background Watermark Code */}
       <div
         style={{
           position: 'absolute',
@@ -86,7 +85,6 @@ export default function GlobalErrorShell({
         {code}
       </div>
 
-      {/* Laser scan line */}
       <div
         style={{
           position: 'absolute',
@@ -101,7 +99,6 @@ export default function GlobalErrorShell({
         aria-hidden="true"
       />
 
-      {/* Main HUD Card */}
       <div
         style={{
           position: 'relative',
@@ -114,13 +111,11 @@ export default function GlobalErrorShell({
           fontFamily: 'monospace',
         }}
       >
-        {/* Tactical Corner Brackets */}
         <div style={{ position: 'absolute', top: -2, left: -2, width: 14, height: 14, borderTop: '2px solid var(--accent-pink)', borderLeft: '2px solid var(--accent-pink)' }} />
         <div style={{ position: 'absolute', top: -2, right: -2, width: 14, height: 14, borderTop: '2px solid var(--accent-olive)', borderRight: '2px solid var(--accent-olive)' }} />
         <div style={{ position: 'absolute', bottom: -2, left: -2, width: 14, height: 14, borderBottom: '2px solid var(--accent-olive)', borderLeft: '2px solid var(--accent-olive)' }} />
         <div style={{ position: 'absolute', bottom: -2, right: -2, width: 14, height: 14, borderBottom: '2px solid var(--accent-pink)', borderRight: '2px solid var(--accent-pink)' }} />
 
-        {/* HUD Header Bar */}
         <div
           style={{
             display: 'flex',
@@ -142,7 +137,6 @@ export default function GlobalErrorShell({
           <span style={{ color: 'var(--accent-olive)' }}>[EMERGENCY_SHELL]</span>
         </div>
 
-        {/* Title & Description */}
         <div style={{ textAlign: 'left', marginBottom: 20 }}>
           <div style={{ fontSize: 12, color: 'var(--accent-pink)', marginBottom: 8 }}>
             STATUS_CODE: <span style={{ fontWeight: 'bold' }}>{code}</span>
@@ -172,7 +166,6 @@ export default function GlobalErrorShell({
           </div>
         </div>
 
-        {/* Terminal Box */}
         <div
           style={{
             border: '1px solid var(--rule-strong)',

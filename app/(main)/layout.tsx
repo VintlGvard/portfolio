@@ -24,7 +24,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
       <LanguageSwitcher />
       <ClientCursorWrapper />
       <main id="main" className="relative z-10 pb-[80px]">
-        {/* Continuous background cyber grid across all sections */}
         <div
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.025]"
           aria-hidden="true"

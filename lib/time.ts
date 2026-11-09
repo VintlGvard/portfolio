@@ -45,7 +45,6 @@ function getMskSnapshot(): string {
   return currentMskSnapshot;
 }
 
-// ponytail: single shared MSK external store. Upgrade to Intl config if multi-timezone needed.
 export function useMskTime(fallback = '--:--:--'): string {
   return useSyncExternalStore(
     subscribeMskClock,

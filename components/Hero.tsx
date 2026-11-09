@@ -31,7 +31,6 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-dvh flex-col overflow-hidden p-4 pt-[10dvh] text-foreground sm:p-6 sm:pt-[12dvh]"
     >
-      {/* Background Watermark 00 */}
       <div
         className="pointer-events-none absolute right-[4%] top-[8%] select-none"
         aria-hidden="true"
@@ -46,7 +45,6 @@ export default function Hero() {
         </motion.span>
       </div>
 
-      {/* Top telemetry status line */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -74,7 +72,6 @@ export default function Hero() {
         transition={{ duration: prefersReducedMotion ? 0 : 0.4 }}
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Main Title & Bio Column */}
           <div className="flex min-w-0 flex-col items-center sm:items-start lg:col-span-7">
             <motion.div
               className="mb-3 text-center font-mono text-xs text-accent-pink sm:text-left"
@@ -202,7 +199,6 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right column: Powerful Interactive ASCII Wireframe Viewport */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}

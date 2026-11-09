@@ -86,7 +86,6 @@ export default function Projects() {
                   !isPlaceholder ? 'cursor-pointer hover:border-accent-pink/50 hover:shadow-glow-pink' : ''
                 }`}
               >
-                {/* Subtle cyber background fill on hover */}
                 <div
                   className="pointer-events-none absolute inset-0 z-0 bg-accent-pink/[0.02] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                   aria-hidden="true"
@@ -149,7 +148,6 @@ export default function Projects() {
                         {p.desc[lang]}
                       </p>
 
-                      {/* Secondary Action Links */}
                       {p.secondaryLinks && p.secondaryLinks.length > 0 && (
                         <div className="flex flex-wrap items-center gap-2.5 pt-1">
                           {p.secondaryLinks.map((s) => (

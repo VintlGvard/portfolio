@@ -20,7 +20,6 @@ export default function PreviewLayout({ children }: { children: ReactNode }) {
       <LanguageSwitcher />
       <ClientCursorWrapper />
 
-      {/* Floating Preview Switcher Bar */}
       <aside
         aria-label="Preview navigation"
         className="fixed bottom-4 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-1 border-2 border-foreground/15 bg-background/95 px-2 py-1.5 font-sans text-xs shadow-glow-pink-md backdrop-blur-md"

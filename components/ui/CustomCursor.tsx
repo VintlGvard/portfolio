@@ -149,7 +149,6 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Precision Core Aim */}
       <div
         ref={cursorRef}
         aria-hidden="true"
@@ -168,7 +167,6 @@ export default function CustomCursor() {
         />
       </div>
 
-      {/* Outer Tactical Reticle */}
       <div
         ref={trailRef}
         aria-hidden="true"
@@ -185,7 +183,6 @@ export default function CustomCursor() {
           }`}
           style={{ borderRadius: '0' }}
         >
-          {/* Reticle corner notches */}
           <div className="absolute -left-[1px] -top-[1px] h-1.5 w-1.5 border-t border-l border-accent-pink" />
           <div className="absolute -right-[1px] -bottom-[1px] h-1.5 w-1.5 border-b border-r border-accent-pink" />
         </div>

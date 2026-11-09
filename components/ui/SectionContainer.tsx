@@ -16,7 +16,6 @@ export default function SectionContainer({
       id={id}
       className={`relative min-h-[80dvh] px-4 py-16 text-foreground sm:px-8 sm:py-20 md:min-h-dvh md:py-24 ${className}`}
     >
-      {/* Industrial corner crosshairs */}
       <div
         className="pointer-events-none absolute top-3 left-3 select-none font-mono text-[10px] text-foreground/20 sm:top-5 sm:left-5"
         aria-hidden="true"

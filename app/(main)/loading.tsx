@@ -19,21 +19,17 @@ export default function Loading() {
 
   return (
     <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-background px-4 text-foreground sm:px-6">
-      {/* Background Cyber Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-radial-glow"
         aria-hidden="true"
       />
 
-      {/* Centered Square Loader */}
       <div className="relative z-10 flex flex-col items-center justify-center gap-4 text-center font-mono">
-        {/* Square Radar Spinner */}
         <div
           className="relative flex h-16 w-16 items-center justify-center border border-accent-pink/40 bg-accent-pink/10 shadow-glow-pink-sm"
           role="progressbar"
           aria-label={t.loading.text}
         >
-          {/* Central ASCII Glyph */}
           <span
             className="relative z-10 font-mono text-2xl text-accent-pink drop-shadow-glow-pink-sm"
             aria-hidden="true"
@@ -42,7 +38,6 @@ export default function Loading() {
           </span>
         </div>
 
-        {/* Minimal Status Label */}
         <div className="flex items-center gap-2 text-xs">
           <span
             className="h-1.5 w-1.5 bg-accent-olive motion-safe:animate-pulse"

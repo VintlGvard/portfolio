@@ -39,7 +39,6 @@ export default function AsciiSculpture() {
     let frameCount = 0;
     let lastFpsTime = performance.now();
 
-    // Helper: draw line in ASCII buffer using Bresenham
     const drawLine = (
       buf: string[],
       zBuf: number[],
@@ -84,7 +83,6 @@ export default function AsciiSculpture() {
       }
     };
 
-    // 1. Torus projection (donut.c)
     const renderTorus = (): string => {
       const b: string[] = new Array(W * H).fill(' ');
       const z: number[] = new Array(W * H).fill(0);
@@ -147,12 +145,10 @@ export default function AsciiSculpture() {
       return res;
     };
 
-    // 2. 4D Hypercube (Tesseract) Wireframe
     const renderTesseract = (): string => {
       const b: string[] = new Array(W * H).fill(' ');
       const z: number[] = new Array(W * H).fill(-999);
 
-      // 16 4D vertices
       const verts4D: number[][] = [];
       for (let i = 0; i < 16; i++) {
         verts4D.push([
@@ -163,7 +159,6 @@ export default function AsciiSculpture() {
         ]);
       }
 
-      // Rotate in 4D: planes XW and YZ
       const theta = rot.A * 0.7;
       const phi = rot.B * 0.7;
       const cosT = Math.cos(theta);
@@ -172,17 +167,14 @@ export default function AsciiSculpture() {
       const sinP = Math.sin(phi);
 
       const proj3D: { x: number; y: number; z: number }[] = [];
-      const d4 = 3.2; // 4D camera distance
+      const d4 = 3.2;
 
       for (const [x, y, zCoord, w] of verts4D) {
-        // Rotate XW
         const x1 = x * cosT - w * sinT;
         const w1 = x * sinT + w * cosT;
-        // Rotate YZ
         const y1 = y * cosP - zCoord * sinP;
         const z1 = y * sinP + zCoord * cosP;
 
-        // 4D to 3D perspective projection
         const factor = 1 / (d4 - w1);
         proj3D.push({
           x: x1 * factor,
@@ -191,7 +183,6 @@ export default function AsciiSculpture() {
         });
       }
 
-      // 3D rotation with rot.A, rot.B
       const sinA = Math.sin(rot.A * 0.5);
       const cosA = Math.cos(rot.A * 0.5);
       const sinB = Math.sin(rot.B * 0.5);
@@ -214,7 +205,6 @@ export default function AsciiSculpture() {
         });
       }
 
-      // Draw 32 hypercube edges (connecting vertices differing by 1 bit)
       for (let i = 0; i < 16; i++) {
         for (let bit = 1; bit < 16; bit <<= 1) {
           const j = i ^ bit;
@@ -237,7 +227,6 @@ export default function AsciiSculpture() {
         }
       }
 
-      // Mark vertices
       for (const p of proj2D) {
         if (p.x >= 0 && p.x < W && p.y >= 0 && p.y < H) {
           const idx = p.x + p.y * W;
@@ -252,7 +241,6 @@ export default function AsciiSculpture() {
       return res;
     };
 
-    // 3. 3D Wavefield (Parametric ripple surface)
     const renderWave = (): string => {
       const b: string[] = new Array(W * H).fill(' ');
       const z: number[] = new Array(W * H).fill(-999);
@@ -303,7 +291,6 @@ export default function AsciiSculpture() {
       return res;
     };
 
-    // 4. DNA Double Helix
     const renderHelix = (): string => {
       const b: string[] = new Array(W * H).fill(' ');
       const z: number[] = new Array(W * H).fill(-999);
@@ -321,12 +308,10 @@ export default function AsciiSculpture() {
         const angle = u * 2.2 + rot.A;
         const r = 1.1;
 
-        // Strand 1
         const x1 = Math.cos(angle) * r;
         const y1 = u;
         const z1 = Math.sin(angle) * r;
 
-        // Strand 2
         const x2 = Math.cos(angle + Math.PI) * r;
         const y2 = u;
         const z2 = Math.sin(angle + Math.PI) * r;
@@ -346,7 +331,6 @@ export default function AsciiSculpture() {
         const pt1 = project(x1, y1, z1);
         const pt2 = project(x2, y2, z2);
 
-        // Draw nucleotide bridge every few steps
         if (Math.abs(Math.round(u * 10) % 4) === 0) {
           drawLine(b, z, pt1.xp, pt1.yp, pt1.ooz, pt2.xp, pt2.yp, pt2.ooz, '=');
         }
@@ -375,7 +359,6 @@ export default function AsciiSculpture() {
     };
 
     const loop = (now: number) => {
-      // FPS counter
       frameCount++;
       if (now - lastFpsTime >= 500) {
         setFps(Math.round((frameCount * 1000) / (now - lastFpsTime)));
@@ -389,7 +372,6 @@ export default function AsciiSculpture() {
       rot.A += rot.speedA;
       rot.B += rot.speedB;
 
-      // Update telemetry state throttled
       if (frameCount % 6 === 0) {
         setAngles({
           ax: Math.round(((rot.A % (Math.PI * 2)) * 180) / Math.PI),
@@ -451,13 +433,11 @@ export default function AsciiSculpture() {
 
   return (
     <div className="relative flex w-full flex-col overflow-hidden border-2 border-foreground/10 bg-paper-2 p-3 font-mono select-none sm:p-5">
-      {/* Corner crosshairs */}
       <div className="pointer-events-none absolute -top-[2px] -left-[2px] h-3 w-3 border-t-2 border-l-2 border-accent-pink" aria-hidden="true" />
       <div className="pointer-events-none absolute -top-[2px] -right-[2px] h-3 w-3 border-t-2 border-r-2 border-accent-olive" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-3 w-3 border-b-2 border-l-2 border-accent-olive" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-3 w-3 border-b-2 border-r-2 border-accent-pink" aria-hidden="true" />
 
-      {/* Top HUD: Title + Mode Selectors */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-foreground/10 pb-2.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 motion-safe:animate-pulse bg-accent-pink" />
@@ -483,7 +463,6 @@ export default function AsciiSculpture() {
         </div>
       </div>
 
-      {/* 3D ASCII Canvas Viewport */}
       <div className="flex items-center justify-center py-2">
         <pre
           ref={preRef}
@@ -493,7 +472,6 @@ export default function AsciiSculpture() {
         />
       </div>
 
-      {/* Bottom HUD: Live Telemetry telemetry */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-2 text-[10px] text-muted">
         <div className="flex items-center gap-3">
           <span className="text-accent-olive">

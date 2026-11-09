@@ -97,7 +97,6 @@ export default function Skills() {
         <SectionHeader index="01" label={t.skills.header} />
 
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
-          {/* Cybernetic Frame Viewport */}
           <motion.div
             ref={boxRef}
             initial="hidden"
@@ -106,18 +105,15 @@ export default function Skills() {
             variants={fadeUp}
             className="group relative flex min-h-[250px] items-center justify-center overflow-hidden border-2 border-foreground/15 bg-paper-2 transition-[border-color,box-shadow] duration-300 hover:border-accent-pink/40 hover:shadow-glow-pink sm:min-h-[380px] md:min-h-[460px] lg:min-h-[520px]"
           >
-            {/* Scanning line */}
             <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden [container-type:size]" aria-hidden="true">
               <div className="absolute h-[2px] w-full bg-gradient-to-r from-accent-pink/20 via-accent-olive/15 to-accent-pink/20 motion-safe:animate-scan" />
             </div>
 
-            {/* Corner brackets */}
             <div className="absolute top-0 left-0 z-20 h-4 w-4 border-t-2 border-l-2 border-accent-pink" aria-hidden="true" />
             <div className="absolute top-0 right-0 z-20 h-4 w-4 border-t-2 border-r-2 border-accent-olive" aria-hidden="true" />
             <div className="absolute bottom-0 left-0 z-20 h-4 w-4 border-b-2 border-l-2 border-accent-olive" aria-hidden="true" />
             <div className="absolute bottom-0 right-0 z-20 h-4 w-4 border-b-2 border-r-2 border-accent-pink" aria-hidden="true" />
 
-            {/* Viewport Top Telemetry Bar */}
             <div className="absolute top-2.5 left-3.5 z-20 flex items-center gap-2 text-[10px] text-muted" aria-hidden="true">
               <span className="h-1.5 w-1.5 motion-safe:animate-pulse bg-accent-olive" />
               <span>Nodes: <code className="font-mono text-accent-olive">32</code></span>

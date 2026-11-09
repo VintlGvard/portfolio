@@ -81,7 +81,6 @@ const LangContext = createContext<LangContextValue>({
   setLang: () => {},
 });
 
-// ponytail: in-memory pub-sub synced to localStorage. Upgrade to URL-prefix routing (/en, /ru) if SEO multilingual routes required.
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(
     subscribeLang,

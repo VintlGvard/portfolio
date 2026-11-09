@@ -83,7 +83,6 @@ export default function Info() {
         <SectionHeader index="03" label={t.info.header} />
 
         <div className="grid gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-16">
-          {/* Left Column: Manifesto & Bio */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -134,7 +133,6 @@ export default function Info() {
 
           <DividerVertical />
 
-          {/* Right Column: Protocols */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -178,7 +176,6 @@ export default function Info() {
           </motion.div>
         </div>
 
-        {/* Transmission Note / Core Directive */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
