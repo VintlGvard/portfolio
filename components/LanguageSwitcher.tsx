@@ -16,31 +16,31 @@ export default function LanguageSwitcher() {
         onClick={() => setLang(l)}
         aria-pressed={active}
         aria-label={`${t.switcherAria}: ${label}`}
-        className={`group relative cursor-pointer px-3 py-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink disabled:opacity-50 sm:px-5 sm:py-2.5 ${
-          active ? 'text-foreground font-semibold' : 'text-muted hover:text-foreground'
+        className={`group relative cursor-pointer px-3 py-2 transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-pink disabled:opacity-50 sm:px-5 sm:py-2.5 ${
+          active ? 'text-foreground' : 'text-muted hover:text-foreground'
         }`}
         style={{ borderRadius: '0' }}
       >
-        <span className="relative z-10 inline-block font-sans text-xs transition-transform duration-150 motion-safe:group-hover:scale-105 motion-safe:group-active:scale-95">
+        <span className="relative z-10 inline-block font-sans text-xs font-medium">
           {label}
         </span>
 
         {active && (
           <motion.div
             layoutId="lang-active-indicator"
-            className="absolute inset-0 z-0 border border-accent-pink/60 bg-accent-pink/15 shadow-[0_0_15px_rgba(255,45,111,0.3)]"
+            className="absolute inset-0.5 z-0 border border-accent-pink/40 bg-accent-pink/[0.12] shadow-[0_0_12px_rgba(255,45,111,0.18)]"
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { type: 'spring', stiffness: 480, damping: 30, mass: 0.8 }
+                : { type: 'spring', stiffness: 240, damping: 26, mass: 0.9 }
             }
           >
-            <div className="absolute inset-x-1.5 bottom-0 h-[2px] bg-accent-pink shadow-[0_0_8px_#ff2d6f]" />
+            <div className="absolute inset-x-2 bottom-0 h-[2px] bg-accent-pink shadow-[0_0_6px_#ff2d6f]" />
           </motion.div>
         )}
 
         <div
-          className={`absolute inset-0 z-0 bg-accent-pink/10 transition-opacity duration-200 ${
+          className={`absolute inset-0.5 z-0 bg-accent-pink/10 transition-opacity duration-200 ${
             active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
           }`}
         />
@@ -53,13 +53,13 @@ export default function LanguageSwitcher() {
       <motion.div
         role="group"
         aria-label={t.switcherAria}
-        initial={prefersReducedMotion ? false : { y: -24, opacity: 0 }}
+        initial={prefersReducedMotion ? false : { y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/15 bg-background/90 backdrop-blur-md p-1 transition-all duration-300 hover:border-accent-pink/50 hover:shadow-[0_0_25px_rgba(255,45,111,0.18)]"
+        transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+        className="pointer-events-auto relative flex items-center gap-0 border-2 border-foreground/15 bg-background/90 backdrop-blur-md p-1 transition-all duration-300 hover:border-accent-pink/40 hover:shadow-[0_0_24px_rgba(255,45,111,0.12)]"
         style={{ borderRadius: '0' }}
       >
-        <div className="absolute inset-x-0 -top-[2px] h-[2px] bg-gradient-to-r from-transparent via-accent-pink/80 to-transparent motion-safe:animate-pulse" />
+        <div className="absolute inset-x-0 -top-[2px] h-[2px] bg-gradient-to-r from-transparent via-accent-pink/50 to-transparent motion-safe:animate-pulse" />
         {btn('en', 'EN')}
         {btn('ru', 'RU')}
       </motion.div>
