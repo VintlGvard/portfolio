@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import SectionContainer from '@/components/ui/SectionContainer';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -59,15 +59,24 @@ export default function Contact() {
 
   const mskTime = useMskTime();
 
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const copyEmail = async () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     const ok = await copyToClipboard('me@vintlgvard.com');
     if (!ok) {
+      setCopied(false);
       setCopyFailed(true);
+      timerRef.current = setTimeout(() => setCopyFailed(false), 2000);
       window.location.href = 'mailto:me@vintlgvard.com';
       return;
     }
+    setCopyFailed(false);
     setCopied(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 

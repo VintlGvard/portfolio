@@ -22,8 +22,6 @@ export interface Dictionary {
     titleB: string;
     desc: string;
     listAria: string;
-    statusLabel: string;
-    statusText: string;
     fitLabel: string;
     fitValue: string;
     fitNote: string;
@@ -59,7 +57,6 @@ export interface Dictionary {
     time: string;
     primaryContact: string;
     copy: string;
-    copied: string;
     openMail: string;
     cards: {
       emailDesc: string;

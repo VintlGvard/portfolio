@@ -30,8 +30,6 @@ export const en: Dictionary = {
     titleB: 'architecture',
     desc: 'My stack is not just a list of tools — it is a tuned ecosystem for shipping products fast',
     listAria: 'Tech stack as a list',
-    statusLabel: 'System_Status',
-    statusText: 'Picking stack for a new project',
     fitLabel: 'Solution fit for a new project',
     fitValue: 'Optimal',
     fitNote: 'Stack tuned for an ultra-fast MVP approach',
@@ -90,7 +88,6 @@ export const en: Dictionary = {
     time: 'Time:',
     primaryContact: 'Primary Contact',
     copy: '⎘ Copy',
-    copied: '✓ Copied',
     openMail: 'Open mail…',
     cards: {
       emailDesc:

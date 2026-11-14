@@ -9,9 +9,9 @@ const DENSITY = ' .:-=+*#%@';
 
 export default function AsciiSculpture() {
   const preRef = useRef<HTMLPreElement>(null);
+  const fpsRef = useRef<HTMLSpanElement>(null);
+  const anglesRef = useRef<HTMLSpanElement>(null);
   const [shape, setShape] = useState<ShapeType>('tesseract');
-  const [fps, setFps] = useState<number>(60);
-  const [angles, setAngles] = useState({ ax: 0, ay: 0 });
   const mskTime = useMskTime();
 
   const rotRef = useRef({
@@ -358,10 +358,20 @@ export default function AsciiSculpture() {
       return res;
     };
 
+    const renderCurrent = (): string => {
+      if (shape === 'torus') return renderTorus();
+      if (shape === 'tesseract') return renderTesseract();
+      if (shape === 'wave') return renderWave();
+      return renderHelix();
+    };
+
     const loop = (now: number) => {
       frameCount++;
       if (now - lastFpsTime >= 500) {
-        setFps(Math.round((frameCount * 1000) / (now - lastFpsTime)));
+        const nextFps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+        if (fpsRef.current) {
+          fpsRef.current.textContent = `FPS: ${nextFps}`;
+        }
         frameCount = 0;
         lastFpsTime = now;
       }
@@ -372,20 +382,13 @@ export default function AsciiSculpture() {
       rot.A += rot.speedA;
       rot.B += rot.speedB;
 
-      if (frameCount % 6 === 0) {
-        setAngles({
-          ax: Math.round(((rot.A % (Math.PI * 2)) * 180) / Math.PI),
-          ay: Math.round(((rot.B % (Math.PI * 2)) * 180) / Math.PI),
-        });
+      if (frameCount % 6 === 0 && anglesRef.current) {
+        const ax = Math.round(((rot.A % (Math.PI * 2)) * 180) / Math.PI);
+        const ay = Math.round(((rot.B % (Math.PI * 2)) * 180) / Math.PI);
+        anglesRef.current.textContent = `θ: [${ax}°, ${ay}°]`;
       }
 
-      let output = '';
-      if (shape === 'torus') output = renderTorus();
-      else if (shape === 'tesseract') output = renderTesseract();
-      else if (shape === 'wave') output = renderWave();
-      else if (shape === 'helix') output = renderHelix();
-
-      pre.textContent = output;
+      pre.textContent = renderCurrent();
 
       if (!isReduced) {
         animId = requestAnimationFrame(loop);
@@ -408,14 +411,17 @@ export default function AsciiSculpture() {
       rot.targetSpeedB = 0.024;
     };
 
+    if (isReduced) {
+      pre.textContent = renderCurrent();
+      if (fpsRef.current) {
+        fpsRef.current.textContent = 'FPS: --';
+      }
+      return;
+    }
+
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
-
-    if (isReduced) {
-      pre.textContent = renderTorus();
-    } else {
-      animId = requestAnimationFrame(loop);
-    }
+    animId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -450,6 +456,7 @@ export default function AsciiSculpture() {
               key={s.key}
               type="button"
               onClick={() => setShape(s.key)}
+              aria-pressed={shape === s.key}
               className={`cursor-pointer px-2.5 py-1 text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline-2 focus-visible:outline-accent-pink active:scale-95 disabled:opacity-50 ${
                 shape === s.key
                   ? 'border border-accent-pink bg-accent-pink text-paper shadow-glow-pink-nav'
@@ -474,11 +481,11 @@ export default function AsciiSculpture() {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-foreground/10 pt-2 text-[10px] text-muted">
         <div className="flex items-center gap-3">
-          <span className="text-accent-olive">
-            θ: [{angles.ax}°, {angles.ay}°]
+          <span ref={anglesRef} className="text-accent-olive">
+            θ: [0°, 0°]
           </span>
           <span className="text-foreground/20">|</span>
-          <span>FPS: {fps}</span>
+          <span ref={fpsRef}>FPS: 60</span>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-accent-olive">LAT: 28µs</span>

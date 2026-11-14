@@ -30,8 +30,6 @@ export const ru: Dictionary = {
     titleB: 'решений',
     desc: 'Мой стек — это не просто список инструментов, а выверенная экосистема для быстрого запуска продуктов',
     listAria: 'Технологический стек списком',
-    statusLabel: 'System_Status',
-    statusText: 'Выбираю стек для нового проекта',
     fitLabel: 'Подбор решения для нового проекта',
     fitValue: 'Оптимально',
     fitNote: 'Адаптированный стек под сверхбыстрый MVP подход',
@@ -90,7 +88,6 @@ export const ru: Dictionary = {
     time: 'Время:',
     primaryContact: 'Основной контакт',
     copy: '⎘ Копировать',
-    copied: '✓ Скопировано',
     openMail: 'Открыть почту…',
     cards: {
       emailDesc:

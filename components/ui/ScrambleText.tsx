@@ -15,26 +15,24 @@ export default function ScrambleText({
   className = '',
   as: Component = 'span',
 }: ScrambleTextProps) {
-  const [scrambled, setScrambled] = useState<string | null>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [scrambleState, setScrambleState] = useState<{
+    source: string;
+    value: string;
+  } | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
     };
-  }, []);
-
-  useEffect(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    setScrambled(null);
   }, [text]);
 
   const scramble = useCallback(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setScrambled(null);
+      setScrambleState(null);
       return;
     }
 
@@ -46,27 +44,33 @@ export default function ScrambleText({
     const maxIterations = text.length;
 
     intervalRef.current = setInterval(() => {
-      setScrambled(
-        text
-          .split('')
-          .map((char, index) => {
-            if (char === ' ') return ' ';
-            if (index < iteration) {
-              return text[index];
-            }
-            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          })
-          .join('')
-      );
+      const value = text
+        .split('')
+        .map((char, index) => {
+          if (char === ' ') return ' ';
+          if (index < iteration) {
+            return text[index];
+          }
+          return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        })
+        .join('');
+
+      setScrambleState({ source: text, value });
 
       iteration += 1 / 2;
 
       if (iteration >= maxIterations) {
-        if (intervalRef.current) clearInterval(intervalRef.current);
-        setScrambled(null);
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+        }
+        setScrambleState(null);
       }
     }, 28);
   }, [text]);
+
+  const displayedText =
+    scrambleState?.source === text ? scrambleState.value : text;
 
   return (
     <Component
@@ -74,7 +78,7 @@ export default function ScrambleText({
       onFocus={scramble}
       className={className}
     >
-      {scrambled ?? text}
+      {displayedText}
     </Component>
   );
 }

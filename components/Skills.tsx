@@ -9,6 +9,7 @@ import SkillFallbackGrid from '@/components/SkillFallbackGrid';
 import ScrambleText from '@/components/ui/ScrambleText';
 import { TechCloudErrorBoundary } from '@/components/TechCloudErrorBoundary';
 import { useLang } from '@/lib/i18n';
+import { TECH_ICONS } from '@/lib/tech-icons';
 
 const TechCloud = dynamic(() => import('@/components/TechCloud'), {
   ssr: false,
@@ -116,9 +117,9 @@ export default function Skills() {
 
             <div className="absolute top-2.5 left-3.5 z-20 flex items-center gap-2 text-[10px] text-muted" aria-hidden="true">
               <span className="h-1.5 w-1.5 motion-safe:animate-pulse bg-accent-olive" />
-              <span>Nodes: <code className="font-mono text-accent-olive">32</code></span>
+              <span>Nodes: <code className="font-mono text-accent-olive">{TECH_ICONS.length}</code></span>
               <span className="text-foreground/20">|</span>
-              <span>Projection: <code className="font-mono text-accent-pink">3D_SPHERE</code></span>
+              <span>Projection: <code className="font-mono text-accent-pink">{showStaticGrid ? '2D_GRID' : '3D_SPHERE'}</code></span>
             </div>
 
             <div className="relative z-0 flex h-full w-full items-center justify-center">
