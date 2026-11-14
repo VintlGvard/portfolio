@@ -1,7 +1,3 @@
-/* Hallmark · shape: kept · genre: atmospheric · theme: brand · redesign: polish
- * paper: #0a0f0a · accent: #ff2d6f · display: Space Grotesk · body: Space Grotesk · hero: kept · nav: kept · footer: kept · signature: kept
- * axes: dark/grotesk-sans/chromatic-pink · posture: Banner · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · waive 29 · neon glow shadows · atmospheric cyberpunk terminal interface */
 @import 'tailwindcss';
 @import './tokens.css';
 @import './base.css' layer(base);
