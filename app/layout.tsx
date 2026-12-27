@@ -25,15 +25,17 @@ export const viewport: Viewport = {
   themeColor: '#0a0f0a',
 };
 
+const title = 'Vitaliy Smirnov · Fullstack product engineer · VintlGvard';
+const description =
+  'I build web apps and developer tools with TypeScript and Go. Try interactive examples from LugoTUI, BreweryX Recipe Generator and Steam PricePerHour.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://vintlgvard.com'),
-  title: 'VintlGvard — Vitaliy Smirnov, Full-Stack Developer',
-  description:
-    'Portfolio of VintlGvard (Vitaliy Smirnov) — Full-Stack developer. I design architecture and ship MVPs, prototypes and production solutions with Next.js, React, Node.js, Go, Python and a modern stack.',
+  title,
+  description,
   openGraph: {
-    title: 'VintlGvard — Vitaliy Smirnov, Full-Stack Developer',
-    description:
-      'Portfolio of VintlGvard — Full-Stack developer. MVPs, prototypes and production solutions with Next.js, React, Node.js, Go, Python.',
+    title,
+    description,
     url: 'https://vintlgvard.com',
     siteName: 'VintlGvard',
     locale: 'en_US',
@@ -42,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VintlGvard — Full-Stack Developer',
-    description: 'Portfolio of VintlGvard — MVPs, prototypes and production solutions.',
+    title,
+    description,
   },
   alternates: {
     canonical: '/',
@@ -71,7 +73,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
               name: 'Vitaliy Smirnov',
               alternateName: 'VintlGvard',
               url: 'https://vintlgvard.com',
-              jobTitle: 'Full-Stack developer',
+              jobTitle: 'Fullstack product engineer',
               address: { '@type': 'PostalAddress', addressCountry: 'RU' },
               sameAs: [
                 'https://github.com/VintlGvard',

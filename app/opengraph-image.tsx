@@ -38,10 +38,10 @@ export default function OpengraphImage() {
           VINTLGVARD
         </div>
         <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1 }}>
-          Full-Stack
+          Vitaliy Smirnov
         </div>
-        <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1 }}>
-          Developer
+        <div style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.3 }}>
+          Fullstack product engineer
         </div>
         <div
           style={{
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
             color: COLORS.muted,
           }}
         >
-          MVP, Prototypes and Production with Next.js, React, Node.js, Go and Python
+          Web apps and developer tools with TypeScript and Go
         </div>
       </div>
     ),
