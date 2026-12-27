@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/i18n';
-import { Arrow, emblem, Language, Mark, useInteractive } from '../identity';
-import { Contact, ProjectLinks } from '../portfolio';
-import { Example } from '../examples';
-import { works } from '../works';
+import { Arrow, emblem, Language, Mark, useInteractive } from './identity';
+import { Contact, ProjectLinks } from './links';
+import { Example } from './examples';
+import { works } from './works';
 
 function Plate({ twist, count }: { twist: number; count: number }) {
   return (
@@ -403,7 +403,7 @@ export default function Trace() {
           </dl>
         </section>
       </main>
-      <Contact ru={ru} lab={false} />
+      <Contact ru={ru} />
     </div>
   );
 }

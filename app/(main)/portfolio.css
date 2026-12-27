@@ -1,0 +1,335 @@
+html:has(.vg) {
+  scroll-padding: 0;
+}
+body:has(.vg)::before {
+  display: none;
+}
+.vg {
+  --pink: #ff83b2;
+  --bg: #111112;
+  --ink: #f4f2ee;
+  --line: #ffffff32;
+  --muted: #bab8b9;
+  --mono: var(--font-jetbrains-mono), monospace;
+  --pad: clamp(20px, 5vw, 120px);
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 16px/1.4 var(--font-space-grotesk),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+  & :is(h1, h2, h3, strong) {
+    font-family: inherit;
+    max-width: none;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.065em;
+  }
+  & :is(a, button, summary) {
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  & :is(a, button, summary):hover {
+    color: var(--pink);
+  }
+  & :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  & :is(button, summary, input, a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  & section[id] {
+    scroll-margin: 0;
+  }
+  & > * {
+    padding-inline: var(--pad);
+    max-width: 2200px;
+    margin: auto;
+  }
+  & header,
+  & nav,
+  & .signature,
+  & .actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 60px);
+  }
+  & header {
+    min-height: clamp(76px, 7vw, 130px);
+    position: relative;
+    z-index: 2;
+    justify-content: space-between;
+  }
+  & header button {
+    font: 500 13px var(--mono);
+    color: var(--muted);
+    gap: 5px;
+  }
+  & .current {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  & .signature {
+    font-size: 22px;
+    letter-spacing: -0.06em;
+    gap: 9px;
+    font-weight: 700;
+  }
+  & .signature svg {
+    color: var(--pink);
+  }
+  & .skip {
+    position: absolute;
+    top: -200px;
+    z-index: 3;
+    background: var(--bg);
+  }
+  & .skip:focus {
+    top: 0;
+  }
+  & :is(h2, .case-copy > span, footer > span, .sample > span) {
+    font: 500 13px/1.5 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  & h2 {
+    padding-block: 24px;
+    color: var(--muted);
+  }
+  & article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+    padding: 3vw 0 6vw;
+  }
+  & .case-copy {
+    max-width: 560px;
+  }
+  & .case-copy > span {
+    color: var(--pink);
+  }
+  & h3 {
+    font-size: clamp(36px, 4.35vw, 90px);
+    margin: 24px 0;
+  }
+  & p {
+    font-size: clamp(18px, 1.55vw, 32px);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  & .actions {
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 26px;
+  }
+  & .actions span:empty {
+    display: none;
+  }
+  & .actions a,
+  & .actions button,
+  #info a {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  & #info {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    padding: 8vw 0;
+    margin-top: 5vw;
+  }
+  & #info h2 {
+    padding: 0;
+  }
+  & #info p:first-child {
+    font-size: clamp(26px, 3vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+  }
+  & #skills {
+    margin: 2em 0 1em;
+    max-width: 48ch;
+    color: var(--muted);
+  }
+  & footer {
+    border-top: 1px solid var(--line);
+    padding: 5vw 0 40px;
+  }
+  & .email {
+    display: block;
+    font-size: min(7.8vw, 170px);
+    letter-spacing: -0.07em;
+    margin: 24px 0;
+    color: var(--pink);
+  }
+  & footer .actions a:nth-last-child(2) {
+    margin-left: auto;
+  }
+  & .sample {
+    background: var(--pink);
+    color: #201219;
+    min-width: 0;
+    border: 0;
+    padding: clamp(22px, 3.3vw, 80px);
+    display: grid;
+    gap: 20px;
+    align-content: center;
+    min-height: clamp(400px, 33vw, 700px);
+    font: 500 14px/1.5 var(--mono);
+    letter-spacing: 0;
+  }
+  & .sample label {
+    display: block;
+    min-width: 0;
+  }
+  & .sample b {
+    float: right;
+  }
+  & .sample input {
+    display: block;
+    width: 100%;
+    accent-color: #24141c;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  & .sample input:not([type='range']) {
+    border-bottom: 1px solid;
+    padding-block: 6px;
+    cursor: text;
+    font-size: 18px;
+  }
+  & .sample pre {
+    font: 500 clamp(15px, 1.4vw, 32px)/1.55 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 6.3em;
+  }
+  & .sample button {
+    justify-self: start;
+    background: #201219;
+    color: #fff3f6;
+    padding: 10px 20px;
+  }
+  & .sample p {
+    font: inherit;
+  }
+  & .cost {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & output {
+    font:
+      500 clamp(44px, 6vw, 115px)/1 var(--font-space-grotesk),
+      Arial,
+      sans-serif;
+    letter-spacing: -0.08em;
+    overflow-wrap: anywhere;
+  }
+  & .plot {
+    width: 100%;
+    fill: currentColor;
+  }
+  & .draft {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    min-height: 158px;
+  }
+  & .draft label {
+    flex: 1;
+  }
+  & .draft div {
+    font: 90px/1 Arial;
+  }
+  & .stacked {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg .pause {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .vg {
+    & article,
+    & #info {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    & .sample {
+      min-height: 350px;
+    }
+    & .case-copy {
+      max-width: 100%;
+    }
+    & #info,
+    & footer {
+      padding-block: 60px;
+    }
+  }
+}
+@media (max-width: 650px) {
+  .vg {
+    & header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0;
+      padding: 12px 0;
+    }
+    & nav {
+      grid-column: 1/-1;
+      grid-row: 2;
+      justify-content: space-between;
+      margin: 0;
+      font-size: 14px;
+    }
+    & header button {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    & .signature {
+      font-size: 19px;
+    }
+    & .signature svg {
+      width: 28px;
+    }
+    & .sample {
+      padding: 20px;
+      gap: 14px;
+      font-size: 13px;
+    }
+    & .sample pre {
+      font-size: 14px;
+    }
+    & .sample input:not([type='range']) {
+      font-size: 16px;
+    }
+    & .draft {
+      gap: 12px;
+    }
+    & .draft div {
+      font-size: 64px;
+    }
+    & article {
+      padding: 22px 0 42px;
+    }
+    & .actions {
+      font-size: 14px;
+      gap: 4px 16px;
+    }
+    & footer .actions a:nth-last-child(2) {
+      margin-left: 0;
+    }
+  }
+}

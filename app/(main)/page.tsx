@@ -1,19 +1,12 @@
-import Hero from '@/components/Hero';
-import Projects from '@/components/Projects';
-import Contact from '@/components/Contact';
-import Skills from '@/components/Skills';
-import Info from '@/components/Info';
-import AsciiTicker from '@/components/ui/AsciiTicker';
+import Trace from './trace';
+import './portfolio.css';
+import './trace.css';
+import './motion.css';
 
-export default function Home() {
+export default function Page() {
   return (
-    <>
-      <Hero />
-      <AsciiTicker variant="primary" />
-      <Skills />
-      <Projects />
-      <Info />
-      <Contact />
-    </>
+    <div className="vg">
+      <Trace />
+    </div>
   );
 }
