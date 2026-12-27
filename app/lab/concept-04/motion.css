@@ -1,0 +1,355 @@
+@media (prefers-reduced-motion: no-preference) {
+  .vg .trace {
+    --settle: cubic-bezier(0.22, 0.72, 0.22, 1);
+    --snap: cubic-bezier(0.22, 1.12, 0.36, 1);
+    & .reflection {
+      translate: var(--glint, 0%) 0;
+      transition: translate 0.92s cubic-bezier(0.16, 0.68, 0.23, 1);
+      animation: vg-glint 7s ease-in-out infinite alternate paused;
+    }
+    & .print.in-view[data-paused='false'] .reflection {
+      animation-play-state: running;
+    }
+    & .print[data-paused='true'] .reflection {
+      translate: none;
+    }
+    & :is(#work-01, #work-02) .sample {
+      position: relative;
+      isolation: isolate;
+    }
+    & :is(#work-01, #work-02) .sample::before {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle, #ff85aa 1px, transparent 1.2px) 0 0 /
+        15px 15px;
+      mask-image: radial-gradient(
+        circle 170px at var(--spot-x, 50%) var(--spot-y, 50%),
+        black,
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 0.45s ease-out;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      & :is(#work-01, #work-02) .sample:hover::before {
+        opacity: 0.42;
+      }
+    }
+    & .signature path {
+      --x: -28%;
+      --y: -22%;
+      animation: vg-lock 0.85s var(--settle) backwards;
+    }
+    & .signature path:nth-child(2) {
+      --x: -24%;
+      --y: 16%;
+      animation-delay: 0.08s;
+    }
+    & .signature path:nth-child(3) {
+      --x: -6%;
+      --y: 42%;
+      animation-delay: 0.16s;
+    }
+    & .signature path:nth-child(4) {
+      --x: 20%;
+      --y: 28%;
+      animation-delay: 0.12s;
+    }
+    & .signature path:last-child {
+      --x: 28%;
+      --y: -24%;
+      animation-delay: 0.22s;
+    }
+    & .signature svg {
+      overflow: visible;
+    }
+    & .print h1 span,
+    & .case-copy.on-stage h3,
+    & .seal.on-stage .statement {
+      --shift: 1;
+      animation: vg-register 1.05s var(--settle) backwards;
+    }
+    & .print h1 span:last-child {
+      --shift: -1;
+      animation-delay: 0.12s;
+    }
+    & .discipline,
+    & .print p,
+    & .caption {
+      animation: vg-settle 0.86s var(--settle) 0.18s backwards;
+    }
+    & .caption {
+      animation-delay: 0.22s;
+    }
+    & header nav a,
+    & .directory.on-stage nav a,
+    & .on-stage .actions > a,
+    & footer.on-stage button {
+      animation: vg-settle 0.58s var(--settle) backwards;
+    }
+    & :is(nav, .actions) a:nth-child(2) {
+      animation-delay: 0.055s;
+    }
+    & :is(nav, .actions) a:nth-child(3) {
+      animation-delay: 0.11s;
+    }
+    & .actions a:nth-child(4) {
+      animation-delay: 0.165s;
+    }
+    & .actions a:nth-child(5) {
+      animation-delay: 0.22s;
+    }
+    & :is(nav, .actions) a,
+    & .actions button,
+    & .tuning button {
+      transition:
+        translate 0.26s var(--settle),
+        color 0.25s,
+        text-decoration-color 0.25s;
+    }
+    & :is(nav, .actions) a:is(:hover, :focus-visible),
+    & .actions button:hover,
+    & .tuning button:hover {
+      translate: 0 -1.5px;
+    }
+    & .current,
+    & .pause svg {
+      animation: vg-settle 0.36s var(--snap);
+    }
+    & .pause:active svg {
+      scale: 0.74;
+    }
+    & .pause svg {
+      transition: scale 0.25s var(--snap);
+    }
+    & .tuning:not([hidden]) label {
+      animation: vg-settle 0.45s var(--settle) backwards;
+    }
+    & .tuning label:nth-child(2) {
+      animation-delay: 0.09s;
+    }
+    & :is(.sample, .tuning) :is(b, label span) {
+      transition:
+        scale 0.3s var(--snap),
+        color 0.25s;
+    }
+    & :is(.sample, .tuning) label:has(input[type='range']:active) :is(b, span) {
+      scale: 1.12;
+      color: var(--pink);
+    }
+    & .on-stage h2::before,
+    & footer.on-stage > span::before {
+      animation: vg-turn 0.85s var(--settle);
+    }
+    & #work-02 .case-copy.on-stage h3 {
+      --shift: -1;
+    }
+    & .case-copy.on-stage p,
+    & .seal.on-stage .bio,
+    & #skills dt.on-stage + dd {
+      animation: vg-settle 0.7s var(--settle) 0.1s backwards;
+    }
+    & .case-copy.on-stage small {
+      animation: vg-settle 0.7s var(--settle) 0.18s backwards;
+    }
+    & .case-copy h3 {
+      transition: translate 0.65s var(--settle);
+    }
+    & article:focus-within h3 {
+      translate: 0.055em 0;
+    }
+    & #work-01 .sample.on-stage,
+    & #work-02 .sample.on-stage {
+      animation: vg-grid 0.88s var(--settle);
+    }
+    & .sample.on-stage .knot canvas,
+    & .sample .forms [aria-pressed='true'] svg {
+      animation: vg-turn 0.56s var(--settle);
+    }
+    & .sample.on-stage .forms button {
+      animation: vg-settle 0.48s var(--settle) backwards;
+    }
+    & .sample .forms button:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    & .sample .forms button:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    & .sample.on-stage pre {
+      animation: vg-settle 0.65s var(--settle);
+    }
+    & .sample pre span {
+      animation: vg-ink 0.55s ease-out;
+    }
+    & .plot.on-stage rect {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: vg-grow 0.48s var(--settle) backwards;
+    }
+    & .sample.on-stage .cost {
+      animation: vg-settle 0.62s var(--settle);
+    }
+    & .seal.on-stage .statement span {
+      animation: vg-line 0.82s var(--settle) 0.12s backwards;
+    }
+    & .seal a.on-stage path {
+      animation: vg-stack 0.64s var(--settle) backwards;
+    }
+    & #skills dt {
+      transition:
+        translate 0.42s var(--settle),
+        color 0.32s;
+    }
+    & #skills dt:is(:hover, :has(+ dd:hover)) {
+      translate: 0.22em 0;
+      color: var(--pink);
+    }
+    & .imprint {
+      transition:
+        scale 0.95s var(--settle),
+        opacity 0.8s;
+    }
+    & footer:has(.email:is(:hover, :focus-visible)) .imprint {
+      scale: 1.13 1.2;
+      opacity: 0.46;
+    }
+    & footer.on-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: repeating-linear-gradient(
+        112deg,
+        transparent 0 7px,
+        currentColor 7px 8px
+      );
+      animation: vg-sweep 1.05s cubic-bezier(0.35, 0.05, 0.28, 1) both;
+    }
+    & footer.on-stage .email {
+      --shift: 1;
+      animation: vg-register 0.9s var(--settle);
+    }
+    & .arrow-reset,
+    & .arrow-swap {
+      transition: rotate 0.42s var(--settle);
+    }
+    & button:is(:hover, :focus-visible) .arrow-reset {
+      rotate: -45deg;
+    }
+    & .stacked ~ .layout-actions .arrow-swap {
+      rotate: 90deg;
+    }
+    @supports (animation-timeline: scroll()) {
+      & .print {
+        view-timeline-name: --print;
+      }
+      & .print h1 span {
+        animation-name: vg-register, vg-drift;
+        animation-duration: 1.05s, 1ms;
+        animation-timing-function: var(--settle), linear;
+        animation-fill-mode: backwards, both;
+        animation-timeline: auto, --print;
+        animation-range:
+          normal,
+          exit 0% exit 95%;
+      }
+      & .print h1 span:last-child {
+        animation-delay: 0.12s, 0s;
+      }
+      & .contours {
+        height: 124%;
+        animation: vg-current 1ms linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+@keyframes vg-glint {
+  from {
+    transform: translateX(-17%);
+  }
+  to {
+    transform: translateX(19%);
+  }
+}
+@keyframes vg-drift {
+  to {
+    translate: calc(var(--shift) * 6vw) 0;
+  }
+}
+@keyframes vg-line {
+  from {
+    transform: translateX(0.46em);
+    opacity: 0.6;
+  }
+}
+@keyframes vg-current {
+  to {
+    transform: translateY(-18%);
+  }
+}
+@keyframes vg-lock {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+}
+@keyframes vg-register {
+  from {
+    transform: translateX(calc(var(--shift) * -0.13em))
+      skewX(calc(var(--shift) * -4deg));
+    text-shadow:
+      calc(var(--shift) * 0.05em) 0 #ff2d6f66,
+      calc(var(--shift) * 0.1em) 0 #ff2d6f30;
+  }
+  75% {
+    text-shadow: 0 0 transparent;
+  }
+}
+@keyframes vg-settle {
+  from {
+    transform: translateY(0.55em);
+    opacity: 0.64;
+  }
+}
+@keyframes vg-turn {
+  from {
+    transform: rotate(-32deg) scale(0.84);
+  }
+}
+@keyframes vg-grid {
+  from {
+    background-position: 15px 15px;
+    transform: scale(0.982);
+  }
+}
+@keyframes vg-grow {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+@keyframes vg-stack {
+  from {
+    translate: -130px -130px;
+    opacity: 0.18;
+  }
+}
+@keyframes vg-ink {
+  from {
+    color: var(--ink);
+    background-color: #ff2d6f4d;
+  }
+}
+@keyframes vg-sweep {
+  from {
+    transform: translateX(-95%) skewX(-12deg);
+    opacity: 0.21;
+  }
+  to {
+    transform: translateX(105%) skewX(-12deg);
+    opacity: 0;
+  }
+}
