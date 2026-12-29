@@ -30,7 +30,7 @@ Portfolio v4 (Trace) lives at `/`. The previous homepage is preserved on `archiv
 | **Project demos** | Simulate a LugoTUI layout change, edit a BreweryX YAML preview and calculate a game's cost per hour |
 | **Signal** | Interactive ASCII shapes drawn on canvas in the LugoTUI example |
 | 🌍 **Client i18n** | Instant `EN / RU` switcher persisted in `localStorage` (`EN` default) |
-| 🔍 **SEO & Errors** | Generated OG image (`app/opengraph-image.tsx`), JSON-LD `Person`, `robots.txt`, `sitemap.xml`, custom 404/500 pages |
+| 🔍 **SEO & Errors** | English Open Graph and X cards, `WebSite` and `ProfilePage` JSON-LD, `robots.txt`, `sitemap.xml`, custom 404/500 pages |
 
 ## 🚀 Quick Start
 
@@ -52,6 +52,7 @@ npm start          # start production server
 npm run lint       # run ESLint
 npm run typecheck  # run tsc --noEmit
 npm test           # run node:test integrity checks
+npm run test:seo   # check rendered metadata and sharing assets after npm run build
 ```
 
 ## 📂 Project Structure
@@ -59,8 +60,7 @@ npm test           # run node:test integrity checks
 ```
 portfolio-v3/
 ├── app/
-│   ├── layout.tsx              # Root layout: fonts, metadata, JSON-LD
-│   ├── opengraph-image.tsx     # Dynamic OG image (1200x630)
+│   ├── layout.tsx              # Root layout: fonts and icons
 │   ├── tokens.css              # Design tokens (@theme static & :root)
 │   ├── base.css                # Base CSS rules
 │   ├── globals.css             # Theme utilities, grain, keyframes
@@ -68,6 +68,7 @@ portfolio-v3/
 │   ├── not-found.tsx / global-not-found.tsx
 │   └── (main)/
 │       ├── page.tsx            # Homepage entry
+│       ├── seo.ts              # Homepage metadata and structured data
 │       ├── trace.tsx           # Ribbon, navigation, projects and bio
 │       ├── examples.tsx, signal.tsx
 │       ├── identity.tsx, links.tsx, works.ts
@@ -79,7 +80,8 @@ portfolio-v3/
 │   ├── projects.ts             # Project catalog (EN/RU)
 │   └── tech-icons.ts           # Local SVG asset catalog
 ├── public/
-│   ├── favicon.ico, robots.txt, sitemap.xml
+│   ├── trace-en.png           # Social preview (1200x630)
+│   ├── favicon.ico, fold.png, apple-touch-icon.png, robots.txt, sitemap.xml
 │   └── icons/tech/             # 32 local tech SVG icons
 ├── tests/
 │   └── integrity.test.mjs      # Dictionary parity, project schema, and SVG asset checks
