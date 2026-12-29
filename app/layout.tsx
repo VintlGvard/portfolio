@@ -25,30 +25,17 @@ export const viewport: Viewport = {
   themeColor: '#0a0f0a',
 };
 
-const title = 'Vitaliy Smirnov · Fullstack product engineer · VintlGvard';
-const description =
-  'I build web apps and developer tools with TypeScript and Go. Try interactive examples from LugoTUI, BreweryX Recipe Generator and Steam PricePerHour.';
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://vintlgvard.com'),
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    url: 'https://vintlgvard.com',
-    siteName: 'VintlGvard',
-    locale: 'en_US',
-    alternateLocale: ['ru_RU'],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-  },
-  alternates: {
-    canonical: '/',
+  icons: {
+    icon: [
+      {
+        url: '/favicon.ico',
+        sizes: '16x16 32x32 48x48 64x64 96x96 144x144 192x192',
+      },
+      { url: '/fold.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
 };
 
@@ -64,25 +51,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
       data-scroll-behavior="smooth"
     >
       <body className="font-sans antialiased overflow-x-clip">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Vitaliy Smirnov',
-              alternateName: 'VintlGvard',
-              url: 'https://vintlgvard.com',
-              jobTitle: 'Fullstack product engineer',
-              address: { '@type': 'PostalAddress', addressCountry: 'RU' },
-              sameAs: [
-                'https://github.com/VintlGvard',
-                'https://gitlab.com/vintlgvard',
-                'https://t.me/VintlGvard',
-              ],
-            }),
-          }}
-        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
