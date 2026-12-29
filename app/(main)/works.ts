@@ -9,7 +9,7 @@ export const works = [
     type: ['Terminal UI engine', 'Движок терминальных интерфейсов'],
     headline: ['Keep typing.', 'Продолжайте ввод.'],
     body: [
-      'In Orbit, Go owns the terminal widgets and their state. Lua decides where they go. You can reload the layout while typing. If a slot name is wrong, the last working screen stays in place.',
+      'LugoTUI lets you rearrange a terminal app while it runs. Go keeps the widgets and their state. Lua controls the layout. Try a typo in a slot name, then keep typing without clicking back into the field.',
       'В демо Orbit за виджеты терминала и их состояние отвечает Go. Расположение задаёт Lua. Разметку можно менять прямо во время ввода. Если ошибиться в имени слота, на экране останется последняя рабочая версия.',
     ],
   },
@@ -22,7 +22,7 @@ export const works = [
     type: ['Minecraft recipe editor', 'Редактор рецептов для Minecraft'],
     headline: ['From recipe to YAML.', 'Из рецепта в YAML.'],
     body: [
-      'Pick ingredients and set the brewing time in your browser. The editor writes the YAML for the BreweryX plugin as you go, so you can check it before exporting.',
+      'I built a recipe editor for the BreweryX Minecraft plugin. Pick ingredients and set the brewing time, then check the generated YAML before you download it.',
       'Выберите ингредиенты и задайте время варки. Редактор сразу покажет, как рецепт будет выглядеть в YAML для плагина BreweryX. Готовый файл можно скачать.',
     ],
   },
@@ -34,7 +34,7 @@ export const works = [
     type: ['Browser extension', 'Браузерное расширение'],
     headline: ['What does an hour cost?', 'Сколько стоит час?'],
     body: [
-      'A $30 game costs $3 an hour if you play for ten hours. My extension puts that figure next to the price on Steam. Try a different price or playtime here.',
+      'My browser extension shows the cost per hour next to the price on Steam. Play a $30 game for ten hours and it costs $3 an hour. What if you play for fifty?',
       'Если игра стоит 30 долларов и вы проведёте в ней 10 часов, час игры обойдётся в 3 доллара. Расширение показывает эту цифру рядом с ценой в Steam.',
     ],
   },

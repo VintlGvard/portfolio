@@ -362,7 +362,7 @@ export default function Trace() {
             <p className="bio">
               {ru
                 ? 'Я Виталий Смирнов, фулстек-инженер. Люблю подключаться, когда идея ещё на бумаге. Собираю первую версию, а дальше развиваю продукт с учётом того, как им пользуются.'
-                : 'I’m Vitaliy Smirnov, a fullstack product engineer. I like joining when the idea is still a sketch. Once the first version is out, I look at how people use it to decide what to build next.'}
+                : 'I’m Vitaliy Smirnov. I like getting involved while a product is still a sketch. I build the first working version, then watch how people use it to decide what to change next.'}
             </p>
             <a href="https://github.com/VintlGvard">
               <svg viewBox="-10 -10 1220 1096" aria-hidden="true">

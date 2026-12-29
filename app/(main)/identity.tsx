@@ -19,7 +19,7 @@ export function Language() {
   return useInteractive() ? (
     <button
       onClick={() => setLang(ru ? 'en' : 'ru')}
-      aria-label={ru ? 'Switch to English' : 'Переключить на русский'}
+      aria-label={ru ? 'Switch to English' : 'EN / RU: Switch to Russian'}
     >
       <span className={!ru ? 'current' : ''}>EN</span> /{' '}
       <span className={ru ? 'current' : ''}>RU</span>
