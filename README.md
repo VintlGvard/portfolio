@@ -1,54 +1,38 @@
-# VintlGvard · Trace
+# [vintlgvard.com](https://vintlgvard.com/)
 
 [![Vitaliy Smirnov, Fullstack product engineer. The pink Trace ribbon on desktop and mobile.](docs/images/trace.webp)](https://vintlgvard.com/)
 
-I’m **Vitaliy Smirnov**, a fullstack product engineer. I build web apps in TypeScript and developer tools in Go.
+I’m Vitaliy Smirnov. I write Go and TypeScript. This is the fourth version of my portfolio.
 
-**[vintlgvard.com](https://vintlgvard.com/)** · [Email](mailto:me@vintlgvard.com) · [Telegram](https://t.me/VintlGvard)
+The [ribbon on the homepage](app/%28main%29/trace.tsx) is a stack of 210 rounded rectangles in an SVG mask. Turn the slice count down to 12 under **Tune wave** and you can see how they fit together.
 
-## Interactive projects
+## Projects
 
-### LugoTUI
+[LugoTUI](https://github.com/VintlGvard/LugoTUI) is a Go library for terminal UIs. You can edit the layout in Lua while the app is running. The tricky bit is what happens when you make a typo halfway through an edit.
 
-What happens if a terminal layout fails to reload while you’re typing? In the React simulation, type in the flight log, choose **Switch layout**, then **Introduce typo**. The last working layout stays on screen. You can keep typing right where you left off.
+In the [flight log demo](https://vintlgvard.com/#work-01), I added a button that changes `log` to `lg`. There’s no widget by that name, so the last working layout stays on screen. You can carry on typing without clicking back into the field.
 
-[Simulation](https://vintlgvard.com/#work-01) · [Orbit (Go/WASM)](https://vintlgvard.github.io/LugoTUI/#orbit) · [Source](https://github.com/VintlGvard/LugoTUI)
+The portfolio demo is a [React simulation](app/%28main%29/examples.tsx). The [ASCII animation](app/%28main%29/signal.tsx) beside the log runs on a canvas. To try the Go library itself, open [Orbit](https://vintlgvard.github.io/LugoTUI/#orbit) in your browser.
 
-### BreweryX Recipe Generator
+![The LugoTUI flight log on desktop and the BreweryX recipe editor on mobile.](docs/images/projects.webp)
 
-Change `pink_rye` to your own recipe ID and watch the YAML key update as you type. The full editor lets you pick ingredients and export a recipe for the BreweryX Minecraft plugin.
+[BreweryX Recipe Generator](https://github.com/VintlGvard/breweryx-recipe-gen) writes recipes for the BreweryX Minecraft plugin. The [YAML preview](https://vintlgvard.com/#work-02) shows how the recipe ID and brewing time map to the config file. In the [full editor](https://breweryx.vintlgvard.com/en) you can also pick ingredients and export the recipe.
 
-[YAML preview](https://vintlgvard.com/#work-02) · [Full editor](https://breweryx.vintlgvard.com/en) · [Source](https://github.com/VintlGvard/breweryx-recipe-gen)
-
-### Steam PricePerHour
-
-Play a \$30 game for ten hours and you pay \$3 an hour. Drag **Playtime** to 50 hours and the rate drops to \$0.60. The browser extension shows that figure next to the price on Steam.
-
-[Calculator](https://vintlgvard.com/#work-03) · [Chrome](https://chromewebstore.google.com/detail/steam-priceperhour/pkpenhdpcdkmhelhlbbdddedipkmngco) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/steam-priceperhour/) · [Source](https://github.com/VintlGvard/Steam_PricePerHour)
-
-![The LugoTUI layout simulation on desktop and a live BreweryX YAML preview on mobile.](docs/images/projects.webp)
-
-## Inside Trace
-
-I built the fourth version of my portfolio with Next.js, React, TypeScript and Tailwind CSS.
-
-- **[SVG ribbon](app/%28main%29/trace.tsx)** — Open **Tune wave** and lower the slice count from 210 to 12. You’ll see the individual rounded rectangles that form the ribbon’s mask.
-- **[ASCII animation](app/%28main%29/signal.tsx)** — The canvas beside the flight log pauses when it leaves the viewport or the tab is hidden. With reduced motion enabled, it draws a still frame.
-- **[Input focus](app/%28main%29/examples.tsx)** — The layout simulation repositions the same input and returns focus to it after each reload attempt.
-- **[Language](lib/i18n.tsx)** — The site opens in English and remembers your language choice locally. The [link preview](public/trace-en.png) and [search metadata](app/%28main%29/seo.ts) stay in English.
+[Steam PricePerHour](https://github.com/VintlGvard/Steam_PricePerHour) shows what an hour of play costs right on the Steam store page. There’s a [calculator](https://vintlgvard.com/#work-03) on the site and an extension for [Chrome](https://chromewebstore.google.com/detail/steam-priceperhour/pkpenhdpcdkmhelhlbbdddedipkmngco) and [Firefox](https://addons.mozilla.org/en-US/firefox/addon/steam-priceperhour/).
 
 ## Run locally
 
-Tested with Node.js 24 and npm 11. From the repository root:
+The site uses Next.js, React, TypeScript and Tailwind CSS. Tested with Node.js 24 and npm 11.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The first build needs network access to fetch Space Grotesk and JetBrains Mono.
+Open [localhost:3000](http://localhost:3000). You’ll need an internet connection the first time Next.js downloads the fonts.
 
-### Verify a production build
+<details>
+<summary>Build and test</summary>
 
 ```sh
 npm run lint
@@ -58,8 +42,10 @@ npm run build
 npm run test:seo
 ```
 
-The SEO tests read the generated HTML to check indexing directives, social images and structured data. Use `npm start` to preview the production build.
+Run the SEO tests after the build because they read the generated HTML. `npm start` serves the production build.
 
-## Archive
+</details>
 
-[Portfolio v3](https://github.com/VintlGvard/portfolio-v3/tree/archive/v3) preserves the previous site and its setup instructions.
+---
+
+[Previous version](https://github.com/VintlGvard/portfolio-v3/tree/archive/v3) · [me@vintlgvard.com](mailto:me@vintlgvard.com) · [Telegram](https://t.me/VintlGvard)
