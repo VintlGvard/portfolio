@@ -2,7 +2,7 @@
 
 # VintlGvard
 
-**Full-Stack Developer — from idea to deploy.**
+**Vitaliy Smirnov · Fullstack product engineer**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
@@ -10,7 +10,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Motion](https://img.shields.io/badge/Motion-14-05F?logo=framer&logoColor=white)](https://motion.dev)
 
-Personal portfolio built with Next.js App Router, Brutalist / Swiss typography, an interactive 3D ASCII sculpture, and a local 3D icon cloud.
+Portfolio v4 (Trace) lives at `/`. The previous homepage is preserved on `archive/v3` at `d1da05d`. The last build with all four prototypes is `0b25cd6`.
 
 [Features](#-features) • [Quick Start](#-quick-start) • [Structure](#-project-structure) • [Projects](#-selected-projects) • [Links](#-links)
 
@@ -26,13 +26,11 @@ Personal portfolio built with Next.js App Router, Brutalist / Swiss typography, 
 
 | | |
 |---|---|
-| 🎨 **Brutalist / Swiss UI** | Monochrome dark palette (`#0a0f0a`) with pink/olive accents, grain overlay, sharp borders |
-| 🧊 **ASCII Sculpture** | Interactive 3D ASCII wireframe (`TESSERACT`, `TORUS`, `WAVE`, `HELIX`) reacting to pointer velocity |
-| ☁️ **Icon Cloud** | Lazy-loaded 3D skill sphere via `react-icon-cloud` with 32 local SVGs and a 2D fallback grid |
-| 🖱 **Custom Cursor** | Trailing pointer reticle (auto-disabled on coarse pointers and `prefers-reduced-motion`) |
-| 🎬 **Motion & CSS** | `motion/react` transitions (`AnimatePresence`, `useReducedMotion`) + CSS keyframes (`scan`, `marquee`, `grain`) |
+| **Trace** | An SVG ribbon with adjustable twist and slice count, pause controls and reduced motion support |
+| **Project demos** | Simulate a LugoTUI layout change, edit a BreweryX YAML preview and calculate a game's cost per hour |
+| **Signal** | Interactive ASCII shapes drawn on canvas in the LugoTUI example |
 | 🌍 **Client i18n** | Instant `EN / RU` switcher persisted in `localStorage` (`EN` default) |
-| 🔍 **SEO & Errors** | Dynamic OG image (`app/opengraph-image.tsx`), JSON-LD `Person`, `robots.txt`, `sitemap.xml`, custom 404/500 & loading states |
+| 🔍 **SEO & Errors** | Generated OG image (`app/opengraph-image.tsx`), JSON-LD `Person`, `robots.txt`, `sitemap.xml`, custom 404/500 pages |
 
 ## 🚀 Quick Start
 
@@ -69,20 +67,17 @@ portfolio-v3/
 │   ├── error.tsx / global-error.tsx
 │   ├── not-found.tsx / global-not-found.tsx
 │   └── (main)/
-│       ├── layout.tsx          # Skip-link, LanguageSwitcher, CustomCursor, Navbar
-│       ├── page.tsx            # Hero → AsciiTicker → Skills → Projects → Info → Contact
-│       └── loading.tsx         # Streaming ASCII spinner skeleton
-├── components/
-│   ├── Hero.tsx, Skills.tsx, Projects.tsx, Info.tsx, Contact.tsx
-│   ├── Navbar.tsx, LanguageSwitcher.tsx, NotFoundView.tsx
-│   ├── TechCloud.tsx, TechCloudErrorBoundary.tsx, SkillFallbackGrid.tsx
-│   └── ui/                     # AsciiSculpture, AsciiTicker, ScrambleText, CustomCursor, ErrorCard, GlobalErrorShell, etc.
+│       ├── page.tsx            # Homepage entry
+│       ├── trace.tsx           # Ribbon, navigation, projects and bio
+│       ├── examples.tsx, signal.tsx
+│       ├── identity.tsx, links.tsx, works.ts
+│       └── portfolio.css, trace.css, motion.css
+├── components/                 # Shared error and not-found views
 ├── lib/
 │   ├── i18n.tsx                # LanguageProvider + useLang (useSyncExternalStore)
 │   ├── dictionaries/           # Typed EN/RU dictionaries
 │   ├── projects.ts             # Project catalog (EN/RU)
-│   ├── tech-icons.ts           # 32 local SVG tech icon entries
-│   └── time.ts                 # Shared Europe/Moscow clock hook
+│   └── tech-icons.ts           # Local SVG asset catalog
 ├── public/
 │   ├── favicon.ico, robots.txt, sitemap.xml
 │   └── icons/tech/             # 32 local tech SVG icons
@@ -98,7 +93,6 @@ portfolio-v3/
 | 🖥️ **LugoTUI** | Declarative Lua-driven Terminal UI engine for Go with live hot-reload, Flexbox layout, and AI agent IPC. | [GitHub](https://github.com/VintlGvard/LugoTUI) · [pkg.go.dev](https://pkg.go.dev/github.com/VintlGvard/LugoTUI/tui) · `Go · Lua · TUI · IPC` |
 | 🍺 **BreweryX Recipe Generator** | Browser-based YAML recipe generator for BreweryX with live preview and config export. | [GitHub](https://github.com/VintlGvard/breweryx-recipe-gen) · `Next.js · TypeScript · Tailwind` |
 | 🎮 **Steam PricePerHour** | Browser extension adding price-per-hour badges across Steam store pages, search, and bundles in all Steam currencies. | [GitHub](https://github.com/VintlGvard/Steam_PricePerHour) · [Chrome](https://chromewebstore.google.com/detail/steam-priceperhour/pkpenhdpcdkmhelhlbbdddedipkmngco) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/steam-priceperhour/) · `JS · WebExtensions` |
-| 🔧 **Next case** | Currently in development. | `TBD` |
 
 ## 🔗 Links
 
